@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F5FA">
+<title>יומן אימונים · דמו</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5FA;--ink:#1B2333;--mut:#6B7385;--line:#EEF0F5;--acc:#3B5BDB;--acc2:#2B44B0;--accs:#EAF0FF;--sub:#B45309;--subs:#FEF3E2;--ok:#15803D;--oks:#E8F6EE;--bad:#B42318;--bads:#FDECEA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--acc);text-decoration:none}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding:18px 16px 110px 20px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:22px;font-weight:700}
+h2{margin:0 0 8px;font-size:16px;font-weight:600}
+.card{background:#fff;border-radius:20px;padding:16px}
+.mut{color:var(--mut)}.sm{font-size:12px}.s13{font-size:13px}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}
+.head{display:flex;align-items:center;gap:12px}
+.ib{width:44px;height:44px;border-radius:14px;border:0;background:#fff;display:grid;place-items:center;position:relative;flex:none}
+.dot{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:#E8590C}
+.hero{background:var(--acc);color:#fff;border-radius:24px;padding:20px}
+.hero .big{font-size:36px;font-weight:700;margin-top:6px}
+.steps{display:flex;gap:6px;margin:16px 0 6px}.steps i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#fff}.steps i.half{background:rgba(255,255,255,.55)}
+.stl{display:flex;justify-content:space-between;font-size:11px;opacity:.9}
+.wbtn{display:block;width:100%;margin-top:16px;background:#fff;color:var(--acc);text-align:center;font-weight:600;font-size:15px;padding:13px;border-radius:14px;border:0}
+.task{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-inline:0;border-top:0;text-align:start}
+.task:last-child{border-bottom:0}
+.tic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;flex:none}
+.task b{display:block;font-weight:600;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.num{font-size:26px;font-weight:700;margin-top:4px}
+.meter{height:10px;border-radius:5px;background:var(--line);margin:12px 0 8px;overflow:hidden}.meter i{display:block;height:100%;background:#E8590C;border-radius:5px}
+.chip{white-space:nowrap;border:1.5px solid #E2E6F0;background:#fff;border-radius:12px;min-height:44px;padding:0 12px;font-weight:500;font-size:14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.busy:not(.on){background:var(--bads);border-color:#F6C9C4;color:var(--bad)}
+.chip.dash{border-style:dashed;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr}.g5 .chip{padding:0;font-size:14px}
+.lbl{font-size:14px;font-weight:600;margin:0 0 10px}
+.info{margin-top:12px;background:var(--accs);color:var(--acc2);border-radius:12px;padding:10px 12px;font-size:13px}
+.alert{background:var(--bads);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:500;margin-top:10px}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}
+.cta .in{max-width:448px;margin:0 auto;display:flex;gap:8px}
+.pbtn{flex:1;min-height:56px;border:0;border-radius:18px;background:var(--acc);color:#fff;font-weight:600;font-size:16px;box-shadow:0 8px 20px rgba(59,91,219,.3)}
+.pbtn:disabled{background:#A9B3C7;box-shadow:none}
+.gbtn{min-height:56px;padding:0 18px;border:0;border-radius:18px;background:#fff;font-weight:600;font-size:14px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;border:0;background:var(--accs);color:var(--acc2);font-weight:600;font-size:13px}
+.sbtn.grey{background:var(--bg);color:var(--ink)}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.p-me{background:var(--accs);color:var(--acc2)}.p-sub{background:var(--subs);color:var(--sub)}.p-ok{background:var(--oks);color:var(--ok)}.p-wait{background:var(--subs);color:var(--sub)}
+.wrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-inline:0;border-top:0;text-align:start}
+.wrow .t{width:52px;font-size:13px;color:var(--mut);direction:ltr;text-align:right}
+.wrow b{display:block;font-weight:600;font-size:14px}
+.day{font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 0}
+.li{display:flex;justify-content:space-between;font-size:14px;padding:7px 0}
+.fold{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;min-height:48px;border:0;width:100%}
+.ok{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 0}.ok i{width:18px;height:18px;border-radius:50%;background:var(--oks);color:var(--ok);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.doc{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(27,35,51,.06)}
+.doc .li{font-size:13px;border-bottom:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #E2E6F0;border-radius:16px;padding:12px 14px;min-height:56px;width:100%;text-align:start}
+.opt.on{border-color:var(--acc)}
+.box{width:22px;height:22px;border-radius:7px;border:2px solid #C5CBD8;display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
+.opt.on .box{background:var(--acc);border-color:var(--acc)}
+.f{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.f:last-child{border-bottom:0}.f span:first-child{color:var(--mut)}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);height:130px;align-items:end;direction:ltr}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:10px;color:var(--mut)}.bar i{display:block;width:16px;border-radius:5px 5px 2px 2px;background:var(--acc)}
+.track{height:6px;border-radius:3px;background:var(--line);margin-bottom:6px}.track i{display:block;height:6px;border-radius:3px;background:#8EA2EE}
+table{width:100%;border-collapse:collapse;font-size:13px}th{font-weight:600;color:var(--mut);text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}td{padding:9px 4px;border-bottom:1px solid var(--line)}
+.nav{position:fixed;bottom:0;left:0;right:0;height:calc(72px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #E6E9F2;display:flex;justify-content:space-around;align-items:center;z-index:6}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--mut);background:none;border:0;min-width:56px}
+.nav button.on{color:var(--acc)}
+.nav .plus{width:52px;height:52px;margin-top:-26px;border-radius:18px;background:var(--acc);color:#fff;justify-content:center;box-shadow:0 6px 16px rgba(59,91,219,.35);min-width:0}
+.fab{position:fixed;left:0;top:42%;width:28px;height:64px;border-radius:0 14px 14px 0;border:0;background:#1B2333;color:#fff;display:grid;place-items:center;z-index:7;opacity:.85}
+.fab svg{width:16px;height:16px}
+.toast{position:fixed;left:16px;right:16px;top:16px;max-width:448px;margin:0 auto;background:#1B2333;color:#fff;border-radius:16px;padding:14px 16px;font-weight:600;font-size:14px;z-index:20;opacity:0;transform:translateY(-10px);transition:.2s;pointer-events:none;text-align:center}
+.toast.show{opacity:1;transform:none}.toast.ok{background:var(--ok)}
+.sheetback{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:15;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+textarea,input[type=text]{width:100%;border:1.5px solid #E2E6F0;border-radius:14px;padding:12px;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:120px;resize:vertical}
+.notif{background:#fff;border-radius:20px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.notif .h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-bottom:6px}
+.notif b{font-weight:600;font-size:14px;display:block}.notif p{margin:3px 0 0;font-size:13px;color:#3F4758;line-height:1.4}
+.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.demo{font-size:11px;color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet"></div>
+<div id="toast" class="toast" role="status"></div>
+<script>
+'use strict';
+// ===== נתוני דמו =====
+const NAME = 'מרינה';
+const PROVIDERS = [
+  { id: 'afr', name: 'ספייס אפרידר', types: [{ id: 'afr-m', name: 'מכשירים', price: 120, from: '1.1.2026' }, { id: 'afr-s', name: 'סטודיו', price: 150, from: '1.9.2026', prev: 140 }] },
+  { id: 'bar', name: 'ספייס ברנע', types: [{ id: 'bar-s', name: 'סטודיו', price: 140, from: '1.1.2026' }] },
+  { id: 'mat', name: 'מתנ״ס העיר', types: [{ id: 'mat-p', name: 'פילאטיס', price: 130, from: '1.3.2026' }] },
+  { id: 'cou', name: 'קאנטרי גליל', types: [{ id: 'cou-s', name: 'סטודיו', price: 160, from: '1.1.2026' }] },
+  { id: 'ort', name: 'בית ספר אורט', types: [{ id: 'ort-f', name: 'חוג כושר', price: 150, from: '1.9.2026' }] },
+];
+const TYPES = PROVIDERS.flatMap((p) => p.types.map((t) => ({ ...t, provider: p.id })));
+const typeById = (id) => TYPES.find((t) => t.id === id);
+const provById = (id) => PROVIDERS.find((p) => p.id === id);
+const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+const TODAY = 31; // 31.12.2026, יום חמישי
+
+function seedWorkouts() {
+  const w = [];
+  const add = (type, days, time, sub) => days.forEach((d) => w.push({ id: `${type}-${d}-${time}`, d, time, type, sub: sub || null }));
+  add('afr-m', [10, 17, 24, 31], '08:00'); add('afr-m', [29], '20:00', 'טלי');
+  add('afr-s', [3, 10, 17, 24, 31], '09:00'); add('afr-s', [3, 17, 24, 31], '18:00'); add('afr-s', [10], '18:00', 'טלי');
+  add('bar-s', [2, 9, 16, 23, 30], '19:30'); add('bar-s', [7, 14, 21, 28], '18:30'); add('bar-s', [2, 9, 16], '18:30');
+  add('bar-s', [23, 30], '18:30', 'דריה'); add('bar-s', [14], '19:30', 'דריה');
+  add('mat-p', [2, 9, 16, 23, 30, 6, 13, 20], '10:00');
+  add('cou-s', [1, 8, 15, 22, 29, 6, 13, 20, 27, 3], '07:00'); add('cou-s', [24], '07:00', 'גאיה');
+  add('ort-f', [1, 8, 15, 22, 29, 7, 14, 21], '14:00');
+  return w;
+}
+const NOV = [
+  { id: 'mat', amount: 1040, status: 'wait', sent: '10.12', days: 21 },
+  { id: 'bar', amount: 1540, status: 'short', got: 1463, date: '28.12' },
+  { id: 'ort', amount: 1350, status: 'paid', got: 1350, date: '27.12' },
+  { id: 'afr', amount: 1710, status: 'receipt', no: 1042, date: '15.12' },
+  { id: 'cou', amount: 1760, status: 'receipt', no: 1041, date: '12.12' },
+];
+
+// ===== מצב (נשמר במכשיר) =====
+const KEY = 'trainer-demo-v1';
+function fresh() {
+  return { workouts: seedWorkouts(), nov: NOV.map((x) => ({ ...x })), closed: false, sentReq: [], nextReceipt: 1043, notes: [], tasksDone: [] };
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { S = fresh(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
+
+const fmt = (n) => `${n.toLocaleString('en-US')} ₪`;
+const dayName = (d) => DAYS[(d + 1) % 7]; // 1.12.2026 = שלישי
+const lessons = (n) => (n === 1 ? 'שיעור אחד' : n === 2 ? 'שני שיעורים' : n === 3 ? 'שלושה שיעורים' : `${n} שיעורים`);
+
+function billing() {
+  return PROVIDERS.map((p) => {
+    const lines = p.types.map((t) => {
+      const n = S.workouts.filter((w) => w.type === t.id && !w.sub).length;
+      return { name: t.name, n, price: t.price, sum: n * t.price };
+    }).filter((l) => l.n > 0);
+    const subs = S.workouts.filter((w) => typeById(w.type).provider === p.id && w.sub).sort((a, b) => a.d - b.d);
+    return { p, lines, subs, total: lines.reduce((s, l) => s + l.sum, 0), count: lines.reduce((s, l) => s + l.n, 0) };
+  });
+}
+const totals = () => { const b = billing(); return { sum: b.reduce((s, x) => s + x.total, 0), self: b.reduce((s, x) => s + x.count, 0), subs: S.workouts.filter((w) => w.sub).length }; };
+
+// ===== ניווט =====
+const app = document.getElementById('app');
+let stack = ['home'];
+let P = {}; // פרמטרים למסך
+const ui = { addDate: TODAY, addTime: '18:00', addProv: 'afr', addType: 'afr-s', addSub: false, subName: '', reqIdx: 0, reqVia: 'wa', filter: 'all', openProv: null, period: 'year', sending: false };
+function go(v, params) { stack.push(v); P = params || {}; render(); window.scrollTo(0, 0); }
+function back() { if (stack.length > 1) { stack.pop(); render(); window.scrollTo(0, 0); return true; } return false; }
+function tab(v) { stack = [v]; render(); window.scrollTo(0, 0); }
+window.appBack = () => { if (document.getElementById('sheet').innerHTML) { closeSheet(); return true; } return back(); };
+
+function toast(msg, ok) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = `toast show${ok ? ' ok' : ''}`;
+  clearTimeout(t._h); t._h = setTimeout(() => { t.className = 'toast'; }, 2400);
+}
+function openWA(text) {
+  const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  if (window.__testWA) { window.__testWA(url); return; } // לבדיקות בלבד
+  window.location.href = url; // באפליקציה: נפתח בוואטסאפ
+}
+
+// ===== אייקונים =====
+const I = {
+  back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+  bell: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  home: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>',
+  cal: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  plus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  wallet: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>',
+  chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>',
+  gear: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  note: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+};
+const header = (title, sub) => `<div class="head"><button class="ib" data-a="back" aria-label="חזרה">${I.back}</button><div class="sp"><h1>${title}</h1>${sub ? `<div class="s13 mut">${sub}</div>` : ''}</div></div>`;
+const NAVS = ['home', 'list', 'pay', 'pnl'];
+function nav(cur) {
+  const b = (v, ic, l) => `<button data-a="tab" data-v="${v}" class="${cur === v ? 'on' : ''}">${ic}${l}</button>`;
+  return `<nav class="nav" aria-label="ניווט ראשי">${b('home', I.home, 'בית')}${b('list', I.cal, 'אימונים')}<button class="plus" data-a="go" data-v="add" aria-label="הוספת אימון">${I.plus}</button>${b('pay', I.wallet, 'כספים')}${b('pnl', I.chart, 'דוחות')}</nav>`;
+}
+const TITLES = { home: 'בית', add: 'הוספת אימון', list: 'אימונים', notif: 'התראות', close: 'סגירת חודש', req: 'דרישת תשלום', pay: 'כספים', receipt: 'הפקת קבלה', pnl: 'רווח והפסד', annual: 'דוחות שנתיים', settings: 'מחירון והגדרות' };
+
+// ===== מסכים =====
+const V = {};
+V.home = () => {
+  const t = totals();
+  const nov = S.nov;
+  const tasks = [];
+  const mat = nov.find((x) => x.id === 'mat');
+  if (mat.status === 'wait') tasks.push(`<button class="task" data-a="go" data-v="pay"><span class="tic" style="background:var(--subs);color:var(--sub)">!</span><span class="sp"><b>מתנ״ס העיר לא שילם על נובמבר</b><span class="sm mut">${fmt(mat.amount)} · ממתין ${mat.days} ימים</span></span><span class="s13" style="color:var(--acc)">תזכורת</span></button>`);
+  const bar = nov.find((x) => x.id === 'bar');
+  if (bar.status === 'short') tasks.push(`<button class="task" data-a="receipt" data-v="bar"><span class="tic" style="background:var(--accs);color:var(--acc)">₪</span><span class="sp"><b>ספייס ברנע שילם 77 ₪ פחות</b><span class="sm mut">ייתכן ניכוי מס במקור · לבדוק ולהפיק קבלה</span></span><span class="s13" style="color:var(--acc)">לבדיקה</span></button>`);
+  const ort = nov.find((x) => x.id === 'ort');
+  if (ort.status === 'paid') tasks.push(`<button class="task" data-a="receipt" data-v="ort"><span class="tic" style="background:var(--oks);color:var(--ok)">✓</span><span class="sp"><b>בית ספר אורט שילם 1,350 ₪</b><span class="sm mut">הקבלה עוד לא הופקה</span></span><span class="s13" style="color:var(--acc)">להפקה</span></button>`);
+  const stage = S.closed ? (S.sentReq.length >= 5 ? 3 : 2) : 1;
+  const st = (i) => (i < stage ? 'on' : i === stage ? 'half' : '');
+  return `
+  <div class="head"><div class="sp"><div class="s13 mut">יום חמישי, 31 בדצמבר</div><h1 style="font-size:24px">שלום ${NAME}</h1></div>
+    <button class="ib" data-a="go" data-v="settings" aria-label="הגדרות">${I.gear}</button>
+    <button class="ib" data-a="go" data-v="notif" aria-label="התראות">${I.bell}<span class="dot"></span></button></div>
+  <div class="hero">
+    <div class="row s13" style="opacity:.9"><span class="sp">דצמבר 2026</span><span>${S.closed ? 'החודש נסגר' : 'החודש נגמר היום'}</span></div>
+    <div class="big">${fmt(t.sum)}</div>
+    <div style="font-size:14px;opacity:.9">לגבייה מ-5 ספקים · ${t.self} שיעורים שלך</div>
+    <div class="steps">${[0, 1, 2, 3, 4].map((i) => `<i class="${st(i)}"></i>`).join('')}</div>
+    <div class="stl"><span>רישום ✓</span><span>סגירה</span><span>דרישה</span><span>תשלום</span><span>קבלה</span></div>
+    <button class="wbtn" data-a="go" data-v="${S.closed ? 'req' : 'close'}">${S.closed ? (S.sentReq.length >= 5 ? 'כל הדרישות נשלחו ✓' : 'להמשך שליחת הדרישות') : 'לסגירת דצמבר'}</button>
+  </div>
+  <div class="card"><h2>מה מחכה לך</h2>${tasks.length ? tasks.join('') : '<div class="s13 mut" style="padding:8px 0">אין משימות פתוחות ✓</div>'}</div>
+  <div class="grid2">
+    <button class="card" data-a="tab" data-v="list" style="border:0;text-align:start"><div class="sm mut">שיעורים שלי בדצמבר</div><div class="num">${t.self}</div><div class="sm mut">${t.self} שעות</div></button>
+    <button class="card" data-a="tab" data-v="list" style="border:0;text-align:start"><div class="sm mut">מחליפות (לידיעה)</div><div class="num" style="color:var(--sub)">${t.subs}</div><div class="sm mut">לא נכללות בחיוב</div></button>
+  </div>
+  <button class="card" data-a="go" data-v="annual" style="border:0;text-align:start;display:block;width:100%">
+    <div class="row"><b class="sp" style="font-weight:600;font-size:15px">תקרת עוסק פטור 2026</b><span class="s13" style="color:var(--sub);font-weight:600">80%</span></div>
+    <div class="meter"><i style="width:80%"></i></div>
+    <div class="sm mut">98,400 ₪ מתוך 122,833 ₪ · נשארו 24,433 ₪</div>
+  </button>
+  <div class="demo">גרסת דמו · הנתונים לדוגמה ונשמרים רק במכשיר</div>
+  ${nav('home')}`;
+};
+
+V.add = () => {
+  const busy = new Set(S.workouts.filter((w) => w.d === ui.addDate).map((w) => w.time));
+  const times = ['07:00', '08:00', '09:00', '10:00', '14:00', '17:00', '18:00', '18:30', '19:30', '20:00'];
+  const conflict = busy.has(ui.addTime);
+  const prov = provById(ui.addProv);
+  const type = typeById(ui.addType);
+  const ok = !conflict && type && type.provider === ui.addProv && (!ui.addSub || ui.subName.trim());
+  return `${header('הוספת אימון')}
+  <div class="card">
+    <p class="lbl">מתי</p>
+    <div class="chips">${[[TODAY, 'היום · ה׳ 31.12'], [30, 'אתמול'], [29, 'שלשום']].map(([d, l]) => `<button class="chip ${ui.addDate === d ? 'on' : ''}" data-a="addDate" data-v="${d}">${l}</button>`).join('')}</div>
+    <p class="lbl" style="margin-top:16px">שעת התחלה</p>
+    <div class="g5">${times.map((t) => `<button class="chip ${ui.addTime === t ? 'on' : ''} ${busy.has(t) ? 'busy' : ''}" data-a="addTime" data-v="${t}">${t}</button>`).join('')}</div>
+    ${conflict ? '<div class="alert">בשעה הזו כבר רשום אימון ביום הזה. בחרי שעה אחרת.</div>' : `<div class="info row"><span class="sp" dir="ltr" style="text-align:right">${ui.addTime} – ${String(Number(ui.addTime.slice(0, 2)) + 1).padStart(2, '0')}${ui.addTime.slice(2)}</span><span>אדום = כבר רשום</span></div>`}
+  </div>
+  <div class="card">
+    <p class="lbl">ספק</p>
+    <div class="chips">${PROVIDERS.map((p) => `<button class="chip ${ui.addProv === p.id ? 'on' : ''}" data-a="addProv" data-v="${p.id}">${p.name}</button>`).join('')}</div>
+    <p class="lbl" style="margin-top:16px">סוג אימון <span class="sm mut" style="font-weight:400">(של ${prov.name} בלבד)</span></p>
+    <div class="chips">${prov.types.map((t) => `<button class="chip ${ui.addType === t.id ? 'on' : ''}" data-a="addType" data-v="${t.id}">${t.name} · ${t.price} ₪</button>`).join('')}<button class="chip dash" data-a="soon">+ סוג חדש</button></div>
+  </div>
+  <div class="card">
+    <p class="lbl">מי העבירה את האימון?</p>
+    <div class="grid2" style="gap:8px"><button class="chip ${!ui.addSub ? 'on' : ''}" data-a="addSub" data-v="0">אני</button><button class="chip ${ui.addSub ? 'on' : ''}" data-a="addSub" data-v="1" style="${ui.addSub ? 'background:var(--sub);border-color:var(--sub)' : ''}">מחליפה</button></div>
+    ${ui.addSub ? `<input type="text" id="subName" placeholder="שם המחליפה" value="${ui.subName}" style="margin-top:10px">
+      <div class="chips" style="margin-top:8px">${['דריה', 'טלי', 'גאיה'].map((n) => `<button class="chip" data-a="subPick" data-v="${n}">${n}</button>`).join('')}</div>` : ''}
+    <div class="sm mut" style="margin-top:10px">שיעור של מחליפה מוצג לספק בדוח, ולא נכלל בדרישת התשלום.</div>
+  </div>
+  <div class="cta"><div class="in"><button class="pbtn" data-a="saveW" ${ok ? '' : 'disabled'}>שמירת אימון${!ui.addSub && type ? ` · ${type.price} ₪` : ''}</button></div></div>`;
+};
+
+V.list = () => {
+  let ws = [...S.workouts].sort((a, b) => b.d - a.d || a.time.localeCompare(b.time));
+  if (ui.filter === 'me') ws = ws.filter((w) => !w.sub);
+  if (ui.filter === 'sub') ws = ws.filter((w) => w.sub);
+  const groups = [];
+  ws.forEach((w) => { const g = groups[groups.length - 1]; if (g && g.d === w.d) g.items.push(w); else groups.push({ d: w.d, items: [w] }); });
+  const all = S.workouts.length; const subs = S.workouts.filter((w) => w.sub).length;
+  const f = (v, l) => `<button class="chip ${ui.filter === v ? 'on' : ''}" data-a="filter" data-v="${v}" style="border-radius:99px;min-height:40px;font-size:13px">${l}</button>`;
+  return `<h1>אימונים</h1>
+  <div class="row"><button class="ib" data-a="soon" aria-label="חודש קודם">›</button><div class="sp" style="text-align:center;font-weight:600">דצמבר 2026</div><button class="ib" data-a="soon" aria-label="חודש הבא">‹</button></div>
+  <div class="chips">${f('all', `הכול · ${all}`)}${f('me', `שלי · ${all - subs}`)}${f('sub', `מחליפות · ${subs}`)}</div>
+  <div class="card" style="padding:4px 16px 8px">${groups.map((g) => `<div class="day">${g.d === TODAY ? 'היום · ' : ''}${dayName(g.d)} ${g.d}.12</div>${g.items.map((w) => { const t = typeById(w.type); return `<button class="wrow" data-a="wDel" data-v="${w.id}"><span class="t">${w.time}</span><span class="sp"><b>${provById(t.provider).name}</b><span class="sm mut">${t.name}</span></span><span class="pill ${w.sub ? 'p-sub' : 'p-me'}">${w.sub || 'אני'}</span></button>`; }).join('')}`).join('')}</div>
+  <div class="demo">לחיצה על אימון מאפשרת למחוק אותו</div>
+  ${nav('list')}`;
+};
+
+V.notif = () => `${header('התראות')}
+  <div class="notif"><div class="h">יומן אימונים · 17:00</div><b>היי ${NAME}, הכנסת את כל האימונים של היום?</b><p>רשומים היום ${S.workouts.filter((w) => w.d === TODAY).length} אימונים: ${S.workouts.filter((w) => w.d === TODAY).map((w) => w.time).sort().join(', ')}</p>
+    <div class="row" style="margin-top:10px"><button class="sbtn" data-a="go" data-v="add" style="flex:1;background:var(--acc);color:#fff">להוספת אימון</button><button class="sbtn grey" style="flex:1" data-a="tab" data-v="home">הכול מעודכן ✓</button></div></div>
+  <div class="notif"><div class="h">יומן אימונים · היום</div><b>דצמבר נגמר היום – אפשר לסגור את החודש</b><p>5 דרישות תשלום מוכנות לבדיקה, בסך ${fmt(totals().sum)}</p></div>
+  <div class="notif"><div class="h">יומן אימונים · 09:00</div><b>מתנ״ס העיר עדיין לא שילם על נובמבר</b><p>1,040 ₪ · נשלח לפני 21 ימים</p></div>
+  <div class="notif"><div class="h">יומן אימונים · אתמול</div><b>הגעת ל-80% מתקרת עוסק פטור</b><p>98,400 ₪ מתוך 122,833 ₪ ב-2026</p></div>
+  <div class="card" style="background:var(--accs)"><b style="font-weight:600">לנסות התראה אמיתית בטלפון</b><div class="s13" style="margin:4px 0 10px;color:var(--acc2)">לחיצה תשלח את התזכורת היומית אחרי 5 שניות. אפשר לצאת מהאפליקציה ולחכות.</div><button class="sbtn" data-a="testNotif" style="background:var(--acc);color:#fff">שליחת התראת בדיקה</button></div>`;
+
+V.close = () => {
+  const b = billing(); const t = totals();
+  return `${header(`סגירת דצמבר 2026`, 'שלב 2 מתוך 5 · בודקים ונועלים')}
+  <div class="card" style="padding:14px 16px"><div class="s13" style="font-weight:600;margin-bottom:4px">בדיקות אוטומטיות</div>
+    <div class="ok"><i>✓</i>אין אימונים חופפים</div><div class="ok"><i>✓</i>לכל ${t.self} האימונים יש מחיר במחירון</div><div class="ok"><i>✓</i>${t.subs} שיעורי מחליפות מסומנים, ולא יחויבו</div></div>
+  ${b.map((x) => (ui.openProv === x.p.id || (ui.openProv === null && ['afr', 'bar'].includes(x.p.id))) ? `<div class="card">
+    <button class="row" data-a="fold" data-v="${x.p.id}" style="width:100%;border:0;background:none;padding:0"><b class="sp" style="font-size:16px;font-weight:600;text-align:start">${x.p.name}</b><b style="font-size:18px">${fmt(x.total)}</b></button>
+    <div style="height:1px;background:var(--line);margin:10px 0 4px"></div>
+    ${x.lines.map((l) => `<div class="li"><span>${l.name} · ${l.n} × ${l.price} ₪</span><span>${fmt(l.sum)}</span></div>`).join('')}
+    ${x.subs.length ? `<div class="li" style="color:var(--sub)"><span>${x.subs.length} שיעורי מחליפות · לידיעה</span><span>0 ₪</span></div>` : ''}
+  </div>` : `<button class="fold" data-a="fold" data-v="${x.p.id}"><span><b style="font-weight:600">${x.p.name}</b> <span class="mut">· ${x.count} שיעורים</span></span><b style="font-weight:600">${fmt(x.total)} ▾</b></button>`).join('')}
+  <div class="card" style="background:var(--accs)"><div class="row"><span class="sp">סה״כ לגבייה בדצמבר</span><b style="font-size:20px">${fmt(t.sum)}</b></div>
+    <div class="sm" style="color:var(--acc2);margin-top:6px">אחרי הנעילה אי אפשר לשנות אימונים של דצמבר בלי לפתוח את החודש מחדש.</div></div>
+  <div class="cta"><div class="in"><button class="pbtn" data-a="lock">${S.closed ? 'החודש נעול · לדרישות התשלום' : 'נעילה והכנת 5 דרישות תשלום'}</button></div></div>`;
+};
+
+function reqText(x) {
+  let s = `*דרישת תשלום – דצמבר 2026*\nלכבוד ${x.p.name}\n\n`;
+  x.lines.forEach((l) => { s += `${l.name}: ${l.n} שיעורים × ${l.price} ₪ = ${fmt(l.sum)}\n`; });
+  s += `*סה"כ לתשלום: ${fmt(x.total)}*\n`;
+  if (x.subs.length) { s += '\n_החלפות (לידיעה, ללא חיוב):_\n'; x.subs.forEach((w) => { s += `◦ ${w.d}.12 ${w.sub} – שיעור אחד\n`; }); }
+  s += `\nעוסק פטור – לא נגבה מע"מ\n${NAME}`;
+  return s;
+}
+V.req = () => {
+  const b = billing(); const i = Math.min(ui.reqIdx, 4); const x = b[i];
+  const sent = S.sentReq.includes(x.p.id);
+  return `${header('דרישת תשלום', `${i + 1} מתוך 5 · ${x.p.name}${sent ? ' · נשלחה ✓' : ''}`)}
+  <div class="doc">
+    <div class="row" style="align-items:flex-start"><div class="sp"><b style="font-size:17px">דרישת תשלום</b><div class="sm mut">מס׳ 2026-12-0${i + 1} · 31.12.2026</div></div><div class="sm mut" style="text-align:left;line-height:1.5">${NAME} [שם משפחה]<br>עוסק פטור [מספר]</div></div>
+    <div class="s13" style="margin:14px 0 6px"><span class="mut">לכבוד:</span> <b>${x.p.name}</b></div>
+    <div class="sm mut">עבור הדרכת שיעורים בחודש דצמבר 2026</div>
+    ${x.lines.map((l) => `<div class="li"><span>${l.name} · ${l.n} שיעורים × ${l.price} ₪</span><span>${fmt(l.sum)}</span></div>`).join('')}
+    <div class="row" style="padding:10px 0 4px"><b class="sp">סה״כ לתשלום</b><b style="font-size:16px">${fmt(x.total)}</b></div>
+    <div class="sm mut">עוסק פטור – לא נגבה מע״מ</div>
+    <div style="margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 12px" class="sm">להעברה: [בנק, סניף, מספר חשבון]<br>לתשלום עד 15.1.2027</div>
+    <div class="sm mut" style="margin-top:10px">זו אינה קבלה. קבלה חתומה תישלח עם קבלת התשלום.</div>
+  </div>
+  ${x.subs.length ? `<div class="card s13">מצורף לספק פירוט החלפות: ${x.subs.map((w) => `${w.d}.12 ${w.sub}`).join(', ')} (לידיעה, ללא חיוב)</div>` : ''}
+  <div class="lbl" style="margin:4px 0 0">איך לשלוח</div>
+  <button class="opt ${ui.reqVia === 'wa' ? 'on' : ''}" data-a="via" data-v="wa"><span class="box">${ui.reqVia === 'wa' ? '✓' : ''}</span><span class="sp"><b>וואטסאפ</b><span class="sm mut" style="display:block">תבחרי את איש הקשר בוואטסאפ</span></span></button>
+  <button class="opt ${ui.reqVia === 'mail' ? 'on' : ''}" data-a="via" data-v="mail"><span class="box">${ui.reqVia === 'mail' ? '✓' : ''}</span><span class="sp"><b>מייל</b><span class="sm mut" style="display:block">בגרסה המלאה – דרך SUMIT</span></span></button>
+  <div class="cta"><div class="in"><button class="pbtn" data-a="sendReq">${sent ? 'שליחה שוב' : 'שליחה'}${i < 4 ? ' והבאה' : ''}</button><button class="gbtn" data-a="skipReq">${i < 4 ? 'הבאה' : 'סיום'}</button></div></div>`;
+};
+
+V.pay = () => {
+  const n = S.nov;
+  const open = n.filter((x) => x.status === 'wait').reduce((s, x) => s + x.amount, 0) + (S.closed ? totals().sum : 0);
+  const got = n.filter((x) => x.status !== 'wait').reduce((s, x) => s + (x.got || x.amount), 0);
+  const card = (x) => {
+    const p = provById(x.id);
+    if (x.status === 'wait') return `<div class="card"><div class="row"><b class="sp" style="font-weight:600">${p.name}</b><span class="pill p-wait">ממתין ${x.days} ימים</span></div><div class="s13 mut" style="margin-top:4px">${fmt(x.amount)} · נשלח ${x.sent} בוואטסאפ</div><div class="row" style="margin-top:10px"><button class="sbtn" data-a="remind" data-v="${x.id}">תזכורת בוואטסאפ</button><button class="sbtn grey" data-a="markPaid" data-v="${x.id}">התקבל תשלום</button></div></div>`;
+    if (x.status === 'short') return `<div class="card" style="outline:2px solid #F5C77E"><div class="row"><b class="sp" style="font-weight:600">${p.name}</b><span class="pill p-wait">התקבל פחות</span></div><div class="s13 mut" style="margin-top:4px">התקבלו ${fmt(x.got)} מתוך ${fmt(x.amount)} · ${x.date}</div><div class="s13" style="margin-top:8px;line-height:1.45">הפער, ${x.amount - x.got} ₪, הוא בדיוק 5%. כנראה ניכוי מס במקור.</div><button class="sbtn" style="margin-top:10px" data-a="receipt" data-v="${x.id}">לבדיקה ולהפקת קבלה</button></div>`;
+    if (x.status === 'paid') return `<div class="card"><div class="row"><b class="sp" style="font-weight:600">${p.name}</b><span class="pill p-me">שולם · אין קבלה</span></div><div class="s13 mut" style="margin-top:4px">${fmt(x.got)} · התקבל ${x.date}</div><button class="sbtn" style="margin-top:10px" data-a="receipt" data-v="${x.id}">הפקת קבלה</button></div>`;
+    return `<div class="card"><div class="row"><b class="sp" style="font-weight:600">${p.name}</b><span class="pill p-ok">קבלה ${x.no} ✓</span></div><div class="s13 mut" style="margin-top:4px">${fmt(x.amount)} · שולם ${x.date} · הקבלה נשלחה</div></div>`;
+  };
+  const order = { wait: 0, short: 1, paid: 2, receipt: 3 };
+  return `<h1>כספים</h1>
+  <div class="grid2"><div class="card"><div class="sm mut">פתוח לגבייה</div><div style="font-size:22px;font-weight:700">${fmt(open)}</div></div><div class="card"><div class="sm mut">התקבל בדצמבר</div><div style="font-size:22px;font-weight:700;color:var(--ok)">${fmt(got)}</div></div></div>
+  ${S.closed ? `<div class="lbl" style="margin:6px 0 0">דצמבר 2026</div><div class="card"><div class="row"><b class="sp" style="font-weight:600">5 דרישות תשלום</b><span class="pill ${S.sentReq.length >= 5 ? 'p-me' : 'p-wait'}">${S.sentReq.length} מתוך 5 נשלחו</span></div><div class="s13 mut" style="margin-top:4px">${fmt(totals().sum)}</div>${S.sentReq.length < 5 ? '<button class="sbtn" style="margin-top:10px" data-a="go" data-v="req">להמשך השליחה</button>' : ''}</div>` : ''}
+  <div class="lbl" style="margin:6px 0 0">נובמבר 2026</div>
+  ${[...n].sort((a, b) => order[a.status] - order[b.status]).map(card).join('')}
+  ${nav('pay')}`;
+};
+
+V.receipt = () => {
+  const x = S.nov.find((n) => n.id === P.id) || S.nov[1];
+  const p = provById(x.id);
+  const wh = x.status === 'short' ? x.amount - x.got : 0;
+  return `${header('הפקת קבלה', `${p.name} · נובמבר 2026`)}
+  <div class="card" style="padding:6px 16px">
+    <div class="f"><span>דרישת תשלום</span><b>${fmt(x.amount)}</b></div>
+    <div class="f"><span>העברה בנקאית · ${x.date || '31.12'}</span><b>${fmt(x.got || x.amount)}</b></div>
+    ${wh ? `<div class="f"><span>ניכוי מס במקור (5%)</span><b>${fmt(wh)}</b></div>` : ''}
+    <div class="f" style="font-size:16px"><span style="color:var(--ink);font-weight:600">סה״כ בקבלה</span><b style="font-size:17px">${fmt(x.amount)}</b></div>
+  </div>
+  ${wh ? `<div class="card" style="background:var(--subs)"><b style="font-weight:600;color:#8A4108">אישור ניכוי במקור עוד לא התקבל</b><div class="s13" style="color:#6B4A1F;margin-top:4px;line-height:1.45">הקבלה תופק על הסכום המלא. האישור נדרש לדוח השנתי, ואפשר לצרף אותו גם אחר כך.</div><button class="sbtn" style="margin-top:10px;background:#fff;color:#8A4108" data-a="askCert" data-v="${x.id}">בקשת אישור בוואטסאפ</button></div>` : ''}
+  <div class="card" style="padding:6px 16px"><div class="f"><span>תישלח במייל אל</span><b>[מייל ${p.name}]</b></div><div class="f"><span>מספר הקבלה</span><b>${S.nextReceipt}</b></div></div>
+  <div class="sm mut" style="line-height:1.5;padding:0 4px">בדמו ההפקה מדומה. בגרסה המלאה הקבלה מופקת וחתומה ב-SUMIT, ואחרי ההפקה אי אפשר למחוק אותה – רק לבטל במסמך נוסף.</div>
+  <div class="cta"><div class="in"><button class="pbtn" data-a="issue" data-v="${x.id}" ${ui.sending ? 'disabled' : ''}>${ui.sending ? '<span class="spin"></span> מפיק ב-SUMIT…' : `הפקה ושליחה · ${fmt(x.amount)}`}</button></div></div>`;
+};
+
+V.pnl = () => {
+  const m = [7900, 8300, 8700, 8100, 9200, 8900, 7600, 7400, 9300, 9800, 6840, 6360];
+  const ex = [['נסיעות ודלק', 3600], ['ציוד ואביזרים', 2150], ['השתלמויות', 1900], ['טלפון ואינטרנט', 1080], ['מנוי SUMIT', 269]];
+  return `<div class="row"><h1 class="sp">רווח והפסד</h1><button class="sbtn grey" data-a="go" data-v="annual">דוחות שנתיים</button></div>
+  <div class="card"><div class="s13 mut">רווח לפני מס · 2026</div><div style="font-size:32px;font-weight:700">89,401 ₪</div>
+    <div class="grid2" style="gap:10px;margin-top:12px"><div style="background:var(--accs);border-radius:14px;padding:10px 12px"><div class="sm" style="color:var(--acc2)">הכנסות (לפי קבלות)</div><b style="font-size:18px">98,400 ₪</b></div><div style="background:var(--bg);border-radius:14px;padding:10px 12px"><div class="sm mut">הוצאות</div><b style="font-size:18px">8,999 ₪</b></div></div></div>
+  <div class="card"><h2>הכנסות לפי חודש</h2><div class="bars" role="img" aria-label="הכנסות חודשיות 2026">${m.map((v, i) => `<div class="bar"><i style="height:${Math.round(v / 100)}px${i === 11 ? ';background:#B9C6F5' : ''}"></i>${i + 1}</div>`).join('')}</div><div class="sm mut" style="margin-top:8px">דצמבר: 6,360 ₪ עד כה · תשלומים של דצמבר ייכנסו לינואר</div></div>
+  <div class="card"><div class="row" style="margin-bottom:6px"><b class="sp" style="font-weight:600">הוצאות לפי סוג</b><button class="sbtn" data-a="soon">+ הוצאה</button></div>
+    ${ex.map(([n, v]) => `<div class="li"><span>${n}</span><b>${fmt(v)}</b></div><div class="track"><i style="width:${Math.round(v / 36)}%"></i></div>`).join('')}
+    <div class="sm mut" style="margin-top:6px">לכל הוצאה נשמר צילום של הקבלה</div></div>
+  ${nav('pnl')}`;
+};
+
+V.annual = () => `${header('דוחות שנתיים 2026')}
+  <div class="hero" style="padding:18px"><div class="row s13"><span class="sp">הצהרת עוסק פטור למע״מ</span><b>עוד 31 ימים</b></div>
+    <div class="s13" style="opacity:.9;margin-top:10px">מחזור העסקאות להצהרה</div><div class="big" style="font-size:32px;margin:0">98,400 ₪</div>
+    <div class="sm" style="opacity:.9">להגשה עד 31.1.2027 באזור האישי ברשות המסים</div>
+    <button class="wbtn" data-a="copy" data-v="98400" style="margin-top:14px">העתקת המספר</button></div>
+  <div class="card"><h2 style="margin:0">דוח שנתי למס הכנסה</h2><div class="sm mut" style="margin:2px 0 10px">השוואה בין שני המסלולים</div>
+    <table><thead><tr><th></th><th>מסלול רגיל</th><th>עסק זעיר</th></tr></thead><tbody>
+    <tr><td>מחזור</td><td>98,400 ₪</td><td>98,400 ₪</td></tr>
+    <tr><td>ניכוי הוצאות</td><td>8,999 ₪<br><span class="sm mut">בפועל</span></td><td>29,520 ₪<br><span class="sm mut">30% קבוע</span></td></tr>
+    <tr><td><b>הכנסה חייבת</b></td><td><b>89,401 ₪</b></td><td style="background:var(--oks);color:var(--ok)"><b>68,880 ₪</b></td></tr></tbody></table>
+    <div class="s13" style="margin-top:10px;line-height:1.45">במסלול עסק זעיר ההכנסה החייבת נמוכה ב-<b>20,521 ₪</b>. כדאי לאשר עם רואה חשבון.</div></div>
+  <div class="card" style="padding:6px 16px"><div class="f"><span>ניכוי מס במקור</span><b>77 ₪</b></div><div class="f"><span>אישורי 857 שהתקבלו</span><b style="color:var(--sub)">0 מתוך 5</b></div><div class="f"><span>קבלות שהופקו ב-2026</span><b>${58 + (S.nextReceipt - 1043)}</b></div></div>
+  <button class="pbtn" style="background:#1B2333;box-shadow:none" data-a="soon">חבילה לרואה חשבון · Excel + כל הקבלות</button>`;
+
+V.settings = () => `${header('מחירון והגדרות')}
+  <div class="card" style="padding:6px 16px">${PROVIDERS.map((p) => `<div style="font-weight:600;font-size:15px;padding:12px 0 4px">${p.name}</div>${p.types.map((t) => `<div class="f"><span style="color:var(--ink)">${t.name}<span class="sm mut" style="display:block">מ-${t.from}${t.prev ? ` · קודם ${t.prev} ₪` : ''}</span></span><b>${t.price} ₪</b></div>`).join('')}`).join('')}</div>
+  <div class="sm mut" style="padding:0 4px">מחיר חדש חל מהתאריך שתבחרי. חודשים שכבר נסגרו לא משתנים.</div>
+  <div class="card" style="padding:6px 16px"><div class="f"><span>SUMIT</span><b style="color:var(--ok)">מחובר (בדמו: מדומה)</b></div><div class="f"><span>תזכורת יומית</span><b>17:00 · א׳–ה׳</b></div><div class="f"><span>תזכורת סגירת חודש</span><b>היום האחרון בחודש</b></div></div>
+  <div class="card"><h2>ההערות שלך על הדמו (${S.notes.length})</h2>
+    ${S.notes.length ? S.notes.map((n) => `<div class="s13" style="padding:6px 0;border-bottom:1px solid var(--line)"><b style="font-weight:600">${n.screen}:</b> ${n.text.replace(/</g, '&lt;')}</div>`).join('') : '<div class="s13 mut">עוד אין הערות. הכפתור השחור בפינה פותח הערה על המסך שמולך.</div>'}
+    <div class="row" style="margin-top:12px"><button class="sbtn" data-a="sendNotes" ${S.notes.length ? '' : 'disabled'}>שליחת כל ההערות בוואטסאפ</button><button class="sbtn grey" data-a="reset">איפוס הדמו</button></div></div>`;
+
+// ===== רינדור ואירועים =====
+function render() {
+  const v = stack[stack.length - 1];
+  app.innerHTML = V[v]() + `<button class="fab" data-a="note" aria-label="הערה על המסך">${I.note}</button>`;
+}
+function closeSheet() { document.getElementById('sheet').innerHTML = ''; }
+function noteSheet() {
+  const v = stack[stack.length - 1];
+  document.getElementById('sheet').innerHTML = `<div class="sheetback" data-a="closeSheet"><div class="sheet"><h2>הערה על המסך: ${TITLES[v]}</h2><div class="s13 mut" style="margin-bottom:10px">מה לשנות, מה חסר, מה לא ברור?</div><textarea id="noteText" placeholder="לדוגמה: הייתי רוצה לראות את שם המחליפה כבר ברשימה הראשית"></textarea><div class="row" style="margin-top:12px"><button class="pbtn" data-a="saveNote">שמירת ההערה</button><button class="gbtn" data-a="closeSheet" style="background:var(--bg)">ביטול</button></div></div></div>`;
+  setTimeout(() => document.getElementById('noteText')?.focus(), 50);
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]');
+  if (!el) return;
+  if (el.dataset.a === 'closeSheet' && e.target !== el) return; // לחיצה בתוך הגיליון
+  const a = el.dataset.a; const v = el.dataset.v;
+  switch (a) {
+    case 'back': back(); break;
+    case 'tab': tab(v); break;
+    case 'go': go(v); break;
+    case 'soon': toast('בגרסה המלאה'); break;
+    case 'addDate': ui.addDate = Number(v); render(); break;
+    case 'addTime': ui.addTime = v; render(); break;
+    case 'addProv': ui.addProv = v; ui.addType = provById(v).types[0].id; render(); break;
+    case 'addType': ui.addType = v; render(); break;
+    case 'addSub': ui.addSub = v === '1'; render(); break;
+    case 'subPick': ui.subName = v; render(); break;
+    case 'saveW': {
+      const w = { id: `n${Date.now()}`, d: ui.addDate, time: ui.addTime, type: ui.addType, sub: ui.addSub ? ui.subName.trim() : null };
+      S.workouts.push(w); save();
+      const t = typeById(w.type);
+      toast(`האימון נשמר ✓ ${provById(t.provider).name} · ${w.time}`, true);
+      ui.addSub = false; ui.subName = '';
+      back(); break;
+    }
+    case 'filter': ui.filter = v; render(); break;
+    case 'wDel': {
+      const w = S.workouts.find((x) => x.id === v); const t = typeById(w.type);
+      document.getElementById('sheet').innerHTML = `<div class="sheetback" data-a="closeSheet"><div class="sheet"><h2>${provById(t.provider).name} · ${t.name}</h2><div class="s13 mut">${dayName(w.d)} ${w.d}.12 · ${w.time} · ${w.sub ? `מחליפה: ${w.sub}` : 'אני'}</div><div class="row" style="margin-top:14px"><button class="pbtn" style="background:var(--bad)" data-a="wDelOk" data-v="${w.id}">מחיקת האימון</button><button class="gbtn" data-a="closeSheet" style="background:var(--bg)">ביטול</button></div></div></div>`;
+      break;
+    }
+    case 'wDelOk': S.workouts = S.workouts.filter((x) => x.id !== v); save(); closeSheet(); toast('האימון נמחק'); render(); break;
+    case 'fold': ui.openProv = ui.openProv === v ? '' : v; render(); break;
+    case 'lock': if (!S.closed) { S.closed = true; save(); toast('דצמבר נעול ✓ 5 דרישות תשלום מוכנות', true); } ui.reqIdx = 0; go('req'); break;
+    case 'via': ui.reqVia = v; render(); break;
+    case 'sendReq': {
+      const x = billing()[Math.min(ui.reqIdx, 4)];
+      if (!S.sentReq.includes(x.p.id)) S.sentReq.push(x.p.id);
+      save();
+      if (ui.reqVia === 'wa') openWA(reqText(x)); else toast('בגרסה המלאה המייל יישלח דרך SUMIT');
+      if (ui.reqIdx < 4) ui.reqIdx++;
+      setTimeout(render, 400);
+      break;
+    }
+    case 'skipReq': if (ui.reqIdx < 4) { ui.reqIdx++; render(); } else tab('pay'); break;
+    case 'remind': openWA(`היי, תזכורת קטנה לגבי דרישת התשלום לנובמבר (${fmt(S.nov.find((x) => x.id === v).amount)}). תודה! ${NAME}`); break;
+    case 'markPaid': { const x = S.nov.find((n) => n.id === v); x.status = 'paid'; x.got = x.amount; x.date = '31.12'; save(); toast('התשלום סומן ✓ אפשר להפיק קבלה', true); render(); break; }
+    case 'receipt': go('receipt', { id: v }); break;
+    case 'askCert': openWA('היי, קיבלתי את התשלום לנובמבר – תודה! אשמח לאישור ניכוי מס במקור (טופס 857) לשנת 2026. מרינה'); break;
+    case 'issue': {
+      ui.sending = true; render();
+      setTimeout(() => {
+        const x = S.nov.find((n) => n.id === v);
+        x.status = 'receipt'; x.no = S.nextReceipt++; x.date = x.date || '31.12'; save();
+        ui.sending = false; toast(`קבלה ${x.no} הופקה ונשלחה ✓`, true); back();
+      }, 1600);
+      break;
+    }
+    case 'copy': try { navigator.clipboard.writeText(v); toast('המספר הועתק ✓', true); } catch (err) { toast(v); } break;
+    case 'testNotif':
+      if (window.Android && Android.notify) { Android.notify(`היי ${NAME}, הכנסת את כל האימונים של היום?`, `רשומים היום ${S.workouts.filter((w) => w.d === TODAY).length} אימונים`, 5); toast('ההתראה תגיע בעוד 5 שניות', true); } else toast('התראה אמיתית עובדת רק באפליקציה המותקנת');
+      break;
+    case 'note': noteSheet(); break;
+    case 'closeSheet': closeSheet(); break;
+    case 'saveNote': {
+      const t = document.getElementById('noteText').value.trim();
+      if (!t) return;
+      S.notes.push({ screen: TITLES[stack[stack.length - 1]], text: t }); save(); closeSheet(); toast(`ההערה נשמרה ✓ (${S.notes.length})`, true); render(); break;
+    }
+    case 'sendNotes': openWA(`*הערות על דמו יומן אימונים*\n\n${S.notes.map((n, i) => `${i + 1}. *${n.screen}:* ${n.text}`).join('\n')}`); break;
+    case 'reset': { const notes = S.notes; S = fresh(); S.notes = notes; save(); toast('הדמו אופס (ההערות נשמרו)'); tab('home'); break; }
+    default:
+  }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'subName') {
+    ui.subName = e.target.value;
+    const btn = document.querySelector('[data-a=saveW]');
+    if (btn) btn.disabled = !ui.subName.trim();
+  }
+});
+render();
+</script>
+</body>
+</html>
