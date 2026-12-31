@@ -18,8 +18,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -30,6 +28,9 @@ jobs:
           A=android/app/src/main
           mkdir -p $A/java/com/trainerlog/demo $A/assets $A/res/values $A/res/drawable $A/res/mipmap-anydpi-v26
           cp index.html $A/assets/index.html
+          # כלי אנדרואיד כבר מותקנים במכונת הבנייה של GitHub
+          echo "sdk.dir=${ANDROID_HOME:-$ANDROID_SDK_ROOT}" > android/local.properties
+          cat android/local.properties
 
           cat > android/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
