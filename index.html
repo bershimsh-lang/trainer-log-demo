@@ -7,7 +7,7 @@
 <title>יומן אימונים · דמו</title>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3F5FA;--ink:#1B2333;--mut:#6B7385;--line:#EEF0F5;--acc:#3B5BDB;--acc2:#2B44B0;--accs:#EAF0FF;--sub:#B45309;--subs:#FEF3E2;--ok:#15803D;--oks:#E8F6EE;--bad:#B42318;--bads:#FDECEA}
+:root{--sh:0 1px 2px rgba(27,35,51,.04),0 10px 28px -6px rgba(27,35,51,.10);--sh-sm:0 1px 2px rgba(27,35,51,.05),0 4px 12px -4px rgba(27,35,51,.10);--bg:#F1F3F9;--ink:#1B2333;--mut:#6B7385;--line:#EEF0F5;--acc:#3B5BDB;--acc2:#2B44B0;--accs:#EAF0FF;--sub:#B45309;--subs:#FEF3E2;--ok:#15803D;--oks:#E8F6EE;--bad:#B42318;--bads:#FDECEA}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -15,13 +15,13 @@ a{color:var(--acc);text-decoration:none}
 #app{max-width:480px;margin:0 auto;min-height:100vh;padding:18px 16px 110px 20px;display:flex;flex-direction:column;gap:12px}
 h1{margin:0;font-size:22px;font-weight:700}
 h2{margin:0 0 8px;font-size:16px;font-weight:600}
-.card{background:#fff;border-radius:20px;padding:16px}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--sh)}
 .mut{color:var(--mut)}.sm{font-size:12px}.s13{font-size:13px}
 .row{display:flex;align-items:center;gap:10px}.sp{flex:1}
 .head{display:flex;align-items:center;gap:12px}
-.ib{width:44px;height:44px;border-radius:14px;border:0;background:#fff;display:grid;place-items:center;position:relative;flex:none}
+.ib{width:44px;height:44px;border-radius:14px;border:0;background:#fff;box-shadow:var(--sh-sm);display:grid;place-items:center;position:relative;flex:none}
 .dot{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:#E8590C}
-.hero{background:var(--acc);color:#fff;border-radius:24px;padding:20px}
+.hero{background:var(--acc);color:#fff;border-radius:24px;padding:20px;box-shadow:0 14px 30px -10px rgba(59,91,219,.45)}
 .hero .big{font-size:36px;font-weight:700;margin-top:6px}
 .steps{display:flex;gap:6px;margin:16px 0 6px}.steps i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
 .steps i.on{background:#fff}.steps i.half{background:rgba(255,255,255,.55)}
@@ -35,7 +35,7 @@ h2{margin:0 0 8px;font-size:16px;font-weight:600}
 .num{font-size:26px;font-weight:700;margin-top:4px}
 .meter{height:10px;border-radius:5px;background:var(--line);margin:12px 0 8px;overflow:hidden}.meter i{display:block;height:100%;background:#E8590C;border-radius:5px}
 .chip{white-space:nowrap;border:1.5px solid #E2E6F0;background:#fff;border-radius:12px;min-height:44px;padding:0 12px;font-weight:500;font-size:14px}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 6px 14px -6px rgba(59,91,219,.55)}
 .chip.busy:not(.on){background:var(--bads);border-color:#F6C9C4;color:var(--bad)}
 .chip.dash{border-style:dashed;color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -47,7 +47,7 @@ h2{margin:0 0 8px;font-size:16px;font-weight:600}
 .cta .in{max-width:448px;margin:0 auto;display:flex;gap:8px}
 .pbtn{flex:1;min-height:56px;border:0;border-radius:18px;background:var(--acc);color:#fff;font-weight:600;font-size:16px;box-shadow:0 8px 20px rgba(59,91,219,.3)}
 .pbtn:disabled{background:#A9B3C7;box-shadow:none}
-.gbtn{min-height:56px;padding:0 18px;border:0;border-radius:18px;background:#fff;font-weight:600;font-size:14px}
+.gbtn{min-height:56px;padding:0 18px;border:0;border-radius:18px;background:#fff;box-shadow:var(--sh-sm);font-weight:600;font-size:14px}
 .sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;border:0;background:var(--accs);color:var(--acc2);font-weight:600;font-size:13px}
 .sbtn.grey{background:var(--bg);color:var(--ink)}
 .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
@@ -57,11 +57,11 @@ h2{margin:0 0 8px;font-size:16px;font-weight:600}
 .wrow b{display:block;font-weight:600;font-size:14px}
 .day{font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 0}
 .li{display:flex;justify-content:space-between;font-size:14px;padding:7px 0}
-.fold{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;min-height:48px;border:0;width:100%}
+.fold{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;min-height:48px;border:0;width:100%;box-shadow:var(--sh-sm)}
 .ok{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 0}.ok i{width:18px;height:18px;border-radius:50%;background:var(--oks);color:var(--ok);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
-.doc{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(27,35,51,.06)}
+.doc{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 4px rgba(27,35,51,.04),0 18px 40px -12px rgba(27,35,51,.18)}
 .doc .li{font-size:13px;border-bottom:1px solid var(--line)}
-.opt{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #E2E6F0;border-radius:16px;padding:12px 14px;min-height:56px;width:100%;text-align:start}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;box-shadow:var(--sh-sm);border:1.5px solid #EDF0F6;border-radius:16px;padding:12px 14px;min-height:56px;width:100%;text-align:start}
 .opt.on{border-color:var(--acc)}
 .box{width:22px;height:22px;border-radius:7px;border:2px solid #C5CBD8;display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
 .opt.on .box{background:var(--acc);border-color:var(--acc)}
@@ -71,7 +71,7 @@ h2{margin:0 0 8px;font-size:16px;font-weight:600}
 .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:10px;color:var(--mut)}.bar i{display:block;width:16px;border-radius:5px 5px 2px 2px;background:var(--acc)}
 .track{height:6px;border-radius:3px;background:var(--line);margin-bottom:6px}.track i{display:block;height:6px;border-radius:3px;background:#8EA2EE}
 table{width:100%;border-collapse:collapse;font-size:13px}th{font-weight:600;color:var(--mut);text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}td{padding:9px 4px;border-bottom:1px solid var(--line)}
-.nav{position:fixed;bottom:0;left:0;right:0;height:calc(72px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #E6E9F2;display:flex;justify-content:space-around;align-items:center;z-index:6}
+.nav{position:fixed;bottom:0;left:0;right:0;height:calc(72px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:0;box-shadow:0 -6px 24px -8px rgba(27,35,51,.12);display:flex;justify-content:space-around;align-items:center;z-index:6}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--mut);background:none;border:0;min-width:56px}
 .nav button.on{color:var(--acc)}
 .nav .plus{width:52px;height:52px;margin-top:-26px;border-radius:18px;background:var(--acc);color:#fff;justify-content:center;box-shadow:0 6px 16px rgba(59,91,219,.35);min-width:0}
@@ -83,7 +83,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{font-weight:600;colo
 .sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
 textarea,input[type=text]{width:100%;border:1.5px solid #E2E6F0;border-radius:14px;padding:12px;font:inherit;font-size:15px;background:#fff}
 textarea{min-height:120px;resize:vertical}
-.notif{background:#fff;border-radius:20px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.notif{background:#fff;border-radius:20px;padding:14px;box-shadow:var(--sh)}
 .notif .h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-bottom:6px}
 .notif b{font-weight:600;font-size:14px;display:block}.notif p{margin:3px 0 0;font-size:13px;color:#3F4758;line-height:1.4}
 .spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}
@@ -133,9 +133,21 @@ const NOV = [
 ];
 
 // ===== מצב (נשמר במכשיר) =====
-const KEY = 'trainer-demo-v1';
+const KEY = 'trainer-demo-v2';
+// הלוח השבועי הקבוע: יום בשבוע (0=ראשון) + שעה + סוג אימון
+const SCHEDULE = [
+  [0, '07:00', 'cou-s'], [0, '10:00', 'mat-p'],
+  [1, '14:00', 'ort-f'], [1, '18:30', 'bar-s'],
+  [2, '07:00', 'cou-s'], [2, '14:00', 'ort-f'],
+  [3, '10:00', 'mat-p'], [3, '18:30', 'bar-s'], [3, '19:30', 'bar-s'],
+  [4, '08:00', 'afr-m'], [4, '09:00', 'afr-s'], [4, '18:00', 'afr-s'],
+].map(([dow, time, type]) => ({ dow, time, type }));
+const EXPENSES = [
+  { cat: 'נסיעות ודלק', sum: 3600 }, { cat: 'ציוד ואביזרים', sum: 2150 }, { cat: 'השתלמויות', sum: 1900 },
+  { cat: 'טלפון ואינטרנט', sum: 1080 }, { cat: 'מנוי SUMIT', sum: 269 },
+];
 function fresh() {
-  return { workouts: seedWorkouts(), nov: NOV.map((x) => ({ ...x })), closed: false, sentReq: [], nextReceipt: 1043, notes: [], tasksDone: [] };
+  return { workouts: seedWorkouts(), nov: NOV.map((x) => ({ ...x })), closed: false, sentReq: [], nextReceipt: 1043, notes: [], schedule: SCHEDULE.map((x) => ({ ...x })), cancelled: [], expenses: [] };
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { S = fresh(); }
@@ -155,13 +167,30 @@ function billing() {
     return { p, lines, subs, total: lines.reduce((s, l) => s + l.sum, 0), count: lines.reduce((s, l) => s + l.n, 0) };
   });
 }
+const dow = (d) => (d + 1) % 7;
+const slotFor = (d, time) => S.schedule.find((x) => x.dow === dow(d) && x.time === time);
+const slotLabel = (x) => { const t = typeById(x.type); return `${provById(t.provider).name} · ${t.name}`; };
+/** שיעורים מהלוח הקבוע שלא נרשמו בדצמבר (עד היום), ולא סומנו כמבוטלים */
+function missingSlots() {
+  const out = [];
+  for (let d = 1; d <= TODAY; d++) {
+    S.schedule.filter((x) => x.dow === dow(d)).forEach((x) => {
+      const key = `${d}-${x.time}`;
+      if (S.cancelled.includes(key)) return;
+      if (!S.workouts.some((w) => w.d === d && w.time === x.time)) out.push({ d, ...x, key });
+    });
+  }
+  return out;
+}
+const expTotal = () => EXPENSES.reduce((s, e) => s + e.sum, 0) + S.expenses.reduce((s, e) => s + e.sum, 0);
 const totals = () => { const b = billing(); return { sum: b.reduce((s, x) => s + x.total, 0), self: b.reduce((s, x) => s + x.count, 0), subs: S.workouts.filter((w) => w.sub).length }; };
 
 // ===== ניווט =====
 const app = document.getElementById('app');
 let stack = ['home'];
 let P = {}; // פרמטרים למסך
-const ui = { addDate: TODAY, addTime: '18:00', addProv: 'afr', addType: 'afr-s', addSub: false, subName: '', reqIdx: 0, reqVia: 'wa', filter: 'all', openProv: null, period: 'year', sending: false };
+const ui = { addDate: TODAY, addTime: '18:00', addProv: 'afr', addType: 'afr-s', addSub: false, subName: '', reqIdx: 0, reqVia: 'wa', filter: 'all', openProv: null, period: 'year', sending: false, addToSched: false, pending: null,
+  exp: { sum: 0, supplier: '', cat: 'ציוד ואביזרים', doc: 'חשבונית מס', img: null } };
 function go(v, params) { stack.push(v); P = params || {}; render(); window.scrollTo(0, 0); }
 function back() { if (stack.length > 1) { stack.pop(); render(); window.scrollTo(0, 0); return true; } return false; }
 function tab(v) { stack = [v]; render(); window.scrollTo(0, 0); }
@@ -177,6 +206,18 @@ function openWA(text) {
   if (window.__testWA) { window.__testWA(url); return; } // לבדיקות בלבד
   window.location.href = url; // באפליקציה: נפתח בוואטסאפ
 }
+/** תצוגה מקדימה לפני כל שליחה בוואטסאפ: אפשר לקרוא ולערוך, ושום דבר לא נשלח בלי אישור */
+let waAfter = null;
+function previewWA(title, text, after) {
+  waAfter = after || null;
+  document.getElementById('sheet').innerHTML = `<div class="sheetback" data-a="closeSheet"><div class="sheet">
+    <h2>${title}</h2><div class="s13 mut" style="margin-bottom:10px">זו ההודעה שתיפתח בוואטסאפ. אפשר לערוך אותה, ובוואטסאפ תבחרי למי לשלוח.</div>
+    <textarea id="waText" style="min-height:200px;line-height:1.5">${text.replace(/</g, '&lt;')}</textarea>
+    <div class="row" style="margin-top:12px"><button class="pbtn" data-a="waGo" style="background:#1FA855;box-shadow:none">פתיחה בוואטסאפ</button><button class="gbtn" data-a="closeSheet" style="background:var(--bg)">ביטול</button></div></div></div>`;
+}
+function infoSheet(title, html) {
+  document.getElementById('sheet').innerHTML = `<div class="sheetback" data-a="closeSheet"><div class="sheet"><h2>${title}</h2><div class="s13" style="line-height:1.6">${html}</div><button class="pbtn" data-a="closeSheet" style="width:100%;margin-top:14px;box-shadow:none">הבנתי</button></div></div>`;
+}
 
 // ===== אייקונים =====
 const I = {
@@ -188,15 +229,17 @@ const I = {
   wallet: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>',
   chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>',
   gear: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  camera: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
   note: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
 };
 const header = (title, sub) => `<div class="head"><button class="ib" data-a="back" aria-label="חזרה">${I.back}</button><div class="sp"><h1>${title}</h1>${sub ? `<div class="s13 mut">${sub}</div>` : ''}</div></div>`;
 const NAVS = ['home', 'list', 'pay', 'pnl'];
 function nav(cur) {
   const b = (v, ic, l) => `<button data-a="tab" data-v="${v}" class="${cur === v ? 'on' : ''}">${ic}${l}</button>`;
-  return `<nav class="nav" aria-label="ניווט ראשי">${b('home', I.home, 'בית')}${b('list', I.cal, 'אימונים')}<button class="plus" data-a="go" data-v="add" aria-label="הוספת אימון">${I.plus}</button>${b('pay', I.wallet, 'כספים')}${b('pnl', I.chart, 'דוחות')}</nav>`;
+  return `<nav class="nav" aria-label="ניווט ראשי">${b('home', I.home, 'בית')}${b('list', I.cal, 'אימונים')}<button class="plus" data-a="plusMenu" aria-label="הוספה">${I.plus}</button>${b('pay', I.wallet, 'כספים')}${b('pnl', I.chart, 'דוחות')}</nav>`;
 }
-const TITLES = { home: 'בית', add: 'הוספת אימון', list: 'אימונים', notif: 'התראות', close: 'סגירת חודש', req: 'דרישת תשלום', pay: 'כספים', receipt: 'הפקת קבלה', pnl: 'רווח והפסד', annual: 'דוחות שנתיים', settings: 'מחירון והגדרות' };
+const TITLES = { expense: 'הוספת הוצאה', home: 'בית', add: 'הוספת אימון', list: 'אימונים', notif: 'התראות', close: 'סגירת חודש', req: 'דרישת תשלום', pay: 'כספים', receipt: 'הפקת קבלה', pnl: 'רווח והפסד', annual: 'דוחות שנתיים', settings: 'מחירון והגדרות' };
 
 // ===== מסכים =====
 const V = {};
@@ -245,7 +288,14 @@ V.add = () => {
   const prov = provById(ui.addProv);
   const type = typeById(ui.addType);
   const ok = !conflict && type && type.provider === ui.addProv && (!ui.addSub || ui.subName.trim());
+  const todays = S.schedule.filter((x) => x.dow === dow(ui.addDate)).sort((a, b) => a.time.localeCompare(b.time));
+  const quick = todays.map((x) => {
+    const done = busy.has(x.time);
+    const sel = !done && ui.addTime === x.time && ui.addType === x.type;
+    return `<button class="opt ${sel ? 'on' : ''}" data-a="slotPick" data-v="${x.time}|${x.type}" ${done ? 'disabled style="opacity:.55"' : ''}><span class="box">${done || sel ? '✓' : ''}</span><span class="sp"><b style="font-weight:600" dir="ltr">${x.time}</b> <span class="s13">${slotLabel(x)}</span></span><span class="sm ${done ? '' : 'mut'}" style="${done ? 'color:var(--ok)' : ''}">${done ? 'נרשם' : 'הקשה למילוי'}</span></button>`;
+  }).join('');
   return `${header('הוספת אימון')}
+  ${todays.length ? `<div class="card"><p class="lbl" style="margin-bottom:4px">מהלוח הקבוע · יום ${dayName(ui.addDate)}</p><div class="sm mut" style="margin-bottom:10px">הקשה אחת ממלאת שעה, ספק וסוג</div><div style="display:flex;flex-direction:column;gap:8px">${quick}</div></div>` : ''}
   <div class="card">
     <p class="lbl">מתי</p>
     <div class="chips">${[[TODAY, 'היום · ה׳ 31.12'], [30, 'אתמול'], [29, 'שלשום']].map(([d, l]) => `<button class="chip ${ui.addDate === d ? 'on' : ''}" data-a="addDate" data-v="${d}">${l}</button>`).join('')}</div>
@@ -266,6 +316,7 @@ V.add = () => {
       <div class="chips" style="margin-top:8px">${['דריה', 'טלי', 'גאיה'].map((n) => `<button class="chip" data-a="subPick" data-v="${n}">${n}</button>`).join('')}</div>` : ''}
     <div class="sm mut" style="margin-top:10px">שיעור של מחליפה מוצג לספק בדוח, ולא נכלל בדרישת התשלום.</div>
   </div>
+  ${slotFor(ui.addDate, ui.addTime) ? '' : `<button class="opt ${ui.addToSched ? 'on' : ''}" data-a="toggleSched"><span class="box">${ui.addToSched ? '✓' : ''}</span><span class="sp"><b style="font-weight:600">להוסיף ללוח הקבוע</b><span class="sm mut" style="display:block">כל יום ${dayName(ui.addDate)} ב-<span dir="ltr">${ui.addTime}</span></span></span></button>`}
   <div class="cta"><div class="in"><button class="pbtn" data-a="saveW" ${ok ? '' : 'disabled'}>שמירת אימון${!ui.addSub && type ? ` · ${type.price} ₪` : ''}</button></div></div>`;
 };
 
@@ -294,10 +345,14 @@ V.notif = () => `${header('התראות')}
   <div class="card" style="background:var(--accs)"><b style="font-weight:600">לנסות התראה אמיתית בטלפון</b><div class="s13" style="margin:4px 0 10px;color:var(--acc2)">לחיצה תשלח את התזכורת היומית אחרי 5 שניות. אפשר לצאת מהאפליקציה ולחכות.</div><button class="sbtn" data-a="testNotif" style="background:var(--acc);color:#fff">שליחת התראת בדיקה</button></div>`;
 
 V.close = () => {
-  const b = billing(); const t = totals();
+  const b = billing(); const t = totals(); const miss = missingSlots();
   return `${header(`סגירת דצמבר 2026`, 'שלב 2 מתוך 5 · בודקים ונועלים')}
   <div class="card" style="padding:14px 16px"><div class="s13" style="font-weight:600;margin-bottom:4px">בדיקות אוטומטיות</div>
-    <div class="ok"><i>✓</i>אין אימונים חופפים</div><div class="ok"><i>✓</i>לכל ${t.self} האימונים יש מחיר במחירון</div><div class="ok"><i>✓</i>${t.subs} שיעורי מחליפות מסומנים, ולא יחויבו</div></div>
+    <div class="ok"><i>✓</i>אין אימונים חופפים</div><div class="ok"><i>✓</i>לכל ${t.self} האימונים יש מחיר במחירון</div><div class="ok"><i>✓</i>${t.subs} שיעורי מחליפות מסומנים, ולא יחויבו</div>
+    ${miss.length ? '' : '<div class="ok"><i>✓</i>כל השיעורים מהלוח הקבוע נרשמו</div>'}</div>
+  ${miss.length ? `<div class="card" style="background:var(--subs)"><b style="font-weight:600;color:#8A4108">${miss.length === 1 ? 'שיעור אחד' : `${miss.length} שיעורים`} מהלוח הקבוע לא נרשמו</b>
+    <div class="s13" style="color:#6B4A1F;margin:4px 0 6px">שכחת לרשום, או שהשיעור בוטל?</div>
+    ${miss.map((m) => `<div class="row" style="padding:8px 0;border-top:1px solid #F3D9B5"><span class="sp s13"><b style="font-weight:600">${dayName(m.d)} ${m.d}.12 · <span dir="ltr">${m.time}</span></b><br>${slotLabel(m)}</span><button class="sbtn" style="background:#fff;color:#8A4108" data-a="missAdd" data-v="${m.key}|${m.type}">נרשום</button><button class="sbtn grey" style="background:transparent" data-a="missCancel" data-v="${m.key}">בוטל</button></div>`).join('')}</div>` : ''}
   ${b.map((x) => (ui.openProv === x.p.id || (ui.openProv === null && ['afr', 'bar'].includes(x.p.id))) ? `<div class="card">
     <button class="row" data-a="fold" data-v="${x.p.id}" style="width:100%;border:0;background:none;padding:0"><b class="sp" style="font-size:16px;font-weight:600;text-align:start">${x.p.name}</b><b style="font-size:18px">${fmt(x.total)}</b></button>
     <div style="height:1px;background:var(--line);margin:10px 0 4px"></div>
@@ -314,7 +369,7 @@ function reqText(x) {
   x.lines.forEach((l) => { s += `${l.name}: ${l.n} שיעורים × ${l.price} ₪ = ${fmt(l.sum)}\n`; });
   s += `*סה"כ לתשלום: ${fmt(x.total)}*\n`;
   if (x.subs.length) { s += '\n_החלפות (לידיעה, ללא חיוב):_\n'; x.subs.forEach((w) => { s += `◦ ${w.d}.12 ${w.sub} – שיעור אחד\n`; }); }
-  s += `\nעוסק פטור – לא נגבה מע"מ\n${NAME}`;
+  s += `\nעוסק פטור – לא נגבה מע"מ\nקבלה חתומה תישלח אוטומטית מיד עם קבלת התשלום.\n${NAME}`;
   return s;
 }
 V.req = () => {
@@ -329,7 +384,7 @@ V.req = () => {
     <div class="row" style="padding:10px 0 4px"><b class="sp">סה״כ לתשלום</b><b style="font-size:16px">${fmt(x.total)}</b></div>
     <div class="sm mut">עוסק פטור – לא נגבה מע״מ</div>
     <div style="margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 12px" class="sm">להעברה: [בנק, סניף, מספר חשבון]<br>לתשלום עד 15.1.2027</div>
-    <div class="sm mut" style="margin-top:10px">זו אינה קבלה. קבלה חתומה תישלח עם קבלת התשלום.</div>
+    <div class="sm" style="margin-top:10px;background:var(--oks);color:var(--ok);border-radius:10px;padding:8px 10px">זו אינה קבלה. קבלה חתומה תישלח אליכם אוטומטית מיד עם קבלת התשלום.</div>
   </div>
   ${x.subs.length ? `<div class="card s13">מצורף לספק פירוט החלפות: ${x.subs.map((w) => `${w.d}.12 ${w.sub}`).join(', ')} (לידיעה, ללא חיוב)</div>` : ''}
   <div class="lbl" style="margin:4px 0 0">איך לשלוח</div>
@@ -342,12 +397,23 @@ V.pay = () => {
   const n = S.nov;
   const open = n.filter((x) => x.status === 'wait').reduce((s, x) => s + x.amount, 0) + (S.closed ? totals().sum : 0);
   const got = n.filter((x) => x.status !== 'wait').reduce((s, x) => s + (x.got || x.amount), 0);
+  // פס צבע בצד הכרטיס: כחול בהיר = ממתין, כתום = חלקי, כחול = שולם וחסרה קבלה, ירוק = הושלם
+  const STRIPE = { wait: '#B9C6F5', short: '#F59E0B', paid: '#3B5BDB', receipt: '#22A15A' };
+  const LABEL = { wait: (x) => `ממתין ${x.days} ימים`, short: () => 'התקבל חלקית', paid: () => 'שולם · חסרה קבלה', receipt: (x) => `קבלה ${x.no} ✓` };
+  const PILL = { wait: 'p-me', short: 'p-wait', paid: 'p-me', receipt: 'p-ok' };
   const card = (x) => {
     const p = provById(x.id);
-    if (x.status === 'wait') return `<div class="card"><div class="row"><b class="sp" style="font-weight:600">${p.name}</b><span class="pill p-wait">ממתין ${x.days} ימים</span></div><div class="s13 mut" style="margin-top:4px">${fmt(x.amount)} · נשלח ${x.sent} בוואטסאפ</div><div class="row" style="margin-top:10px"><button class="sbtn" data-a="remind" data-v="${x.id}">תזכורת בוואטסאפ</button><button class="sbtn grey" data-a="markPaid" data-v="${x.id}">התקבל תשלום</button></div></div>`;
-    if (x.status === 'short') return `<div class="card" style="outline:2px solid #F5C77E"><div class="row"><b class="sp" style="font-weight:600">${p.name}</b><span class="pill p-wait">התקבל פחות</span></div><div class="s13 mut" style="margin-top:4px">התקבלו ${fmt(x.got)} מתוך ${fmt(x.amount)} · ${x.date}</div><div class="s13" style="margin-top:8px;line-height:1.45">הפער, ${x.amount - x.got} ₪, הוא בדיוק 5%. כנראה ניכוי מס במקור.</div><button class="sbtn" style="margin-top:10px" data-a="receipt" data-v="${x.id}">לבדיקה ולהפקת קבלה</button></div>`;
-    if (x.status === 'paid') return `<div class="card"><div class="row"><b class="sp" style="font-weight:600">${p.name}</b><span class="pill p-me">שולם · אין קבלה</span></div><div class="s13 mut" style="margin-top:4px">${fmt(x.got)} · התקבל ${x.date}</div><button class="sbtn" style="margin-top:10px" data-a="receipt" data-v="${x.id}">הפקת קבלה</button></div>`;
-    return `<div class="card"><div class="row"><b class="sp" style="font-weight:600">${p.name}</b><span class="pill p-ok">קבלה ${x.no} ✓</span></div><div class="s13 mut" style="margin-top:4px">${fmt(x.amount)} · שולם ${x.date} · הקבלה נשלחה</div></div>`;
+    const btns = {
+      wait: `<button class="sbtn" data-a="remind" data-v="${x.id}">תזכורת</button><button class="sbtn grey" data-a="paidAuto" data-v="${x.id}">התקבל תשלום</button>`,
+      short: `<button class="sbtn" data-a="receipt" data-v="${x.id}">בדיקה והפקת קבלה</button>`,
+      paid: `<button class="sbtn" data-a="receipt" data-v="${x.id}">הפקת קבלה</button>`,
+      receipt: '',
+    }[x.status];
+    const sub = { wait: () => `נשלח ${x.sent}`, short: () => `התקבלו ${fmt(x.got)} · חסרים ${x.amount - x.got} ₪`, paid: () => `התקבל ${x.date}`, receipt: () => `שולם ${x.date}` }[x.status]();
+    return `<div class="card" style="border-inline-start:6px solid ${STRIPE[x.status]};padding:12px 14px">
+      <div class="row"><b class="sp" style="font-weight:600">${p.name}</b><b>${fmt(x.amount)}</b></div>
+      <div class="row" style="margin-top:4px"><span class="sp sm mut">${sub}</span><span class="pill ${PILL[x.status]}">${LABEL[x.status](x)}</span></div>
+      ${btns ? `<div class="row" style="margin-top:10px">${btns}</div>` : ''}</div>`;
   };
   const order = { wait: 0, short: 1, paid: 2, receipt: 3 };
   return `<h1>כספים</h1>
@@ -377,15 +443,41 @@ V.receipt = () => {
 
 V.pnl = () => {
   const m = [7900, 8300, 8700, 8100, 9200, 8900, 7600, 7400, 9300, 9800, 6840, 6360];
-  const ex = [['נסיעות ודלק', 3600], ['ציוד ואביזרים', 2150], ['השתלמויות', 1900], ['טלפון ואינטרנט', 1080], ['מנוי SUMIT', 269]];
+  const cats = {};
+  EXPENSES.forEach((e) => { cats[e.cat] = (cats[e.cat] || 0) + e.sum; });
+  S.expenses.forEach((e) => { cats[e.cat] = (cats[e.cat] || 0) + e.sum; });
+  const ex = Object.entries(cats).sort((x, y) => y[1] - x[1]);
+  const max = ex[0][1];
+  const total = expTotal();
   return `<div class="row"><h1 class="sp">רווח והפסד</h1><button class="sbtn grey" data-a="go" data-v="annual">דוחות שנתיים</button></div>
-  <div class="card"><div class="s13 mut">רווח לפני מס · 2026</div><div style="font-size:32px;font-weight:700">89,401 ₪</div>
-    <div class="grid2" style="gap:10px;margin-top:12px"><div style="background:var(--accs);border-radius:14px;padding:10px 12px"><div class="sm" style="color:var(--acc2)">הכנסות (לפי קבלות)</div><b style="font-size:18px">98,400 ₪</b></div><div style="background:var(--bg);border-radius:14px;padding:10px 12px"><div class="sm mut">הוצאות</div><b style="font-size:18px">8,999 ₪</b></div></div></div>
+  <div class="card"><div class="s13 mut">רווח לפני מס · 2026</div><div style="font-size:32px;font-weight:700">${fmt(98400 - total)}</div>
+    <div class="grid2" style="gap:10px;margin-top:12px"><div style="background:var(--accs);border-radius:14px;padding:10px 12px"><div class="sm" style="color:var(--acc2)">הכנסות (לפי קבלות)</div><b style="font-size:18px">98,400 ₪</b></div><div style="background:var(--bg);border-radius:14px;padding:10px 12px"><div class="sm mut">הוצאות</div><b style="font-size:18px">${fmt(total)}</b></div></div></div>
+  <button class="opt" data-a="go" data-v="expense" style="border-style:dashed;border-color:#B9C6F5"><span class="tic" style="background:var(--accs);color:var(--acc);width:44px;height:44px">${I.camera}</span><span class="sp"><b style="font-weight:600">צילום הוצאה חדשה</b><span class="sm mut" style="display:block">חשבונית מס או קבלה – נשמרת עם התמונה</span></span></button>
+  ${S.expenses.length ? `<div class="card"><h2>הוצאות אחרונות</h2>${S.expenses.slice().reverse().slice(0, 4).map((e) => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">${e.img ? `<img src="${e.img}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover">` : `<span class="tic" style="background:var(--bg);color:var(--mut)">₪</span>`}<span class="sp"><b style="font-weight:600;font-size:14px">${e.supplier.replace(/</g, '&lt;')}</b><span class="sm mut" style="display:block">${e.cat} · ${e.doc} · ${e.date}</span></span><b>${fmt(e.sum)}</b></div>`).join('')}</div>` : ''}
   <div class="card"><h2>הכנסות לפי חודש</h2><div class="bars" role="img" aria-label="הכנסות חודשיות 2026">${m.map((v, i) => `<div class="bar"><i style="height:${Math.round(v / 100)}px${i === 11 ? ';background:#B9C6F5' : ''}"></i>${i + 1}</div>`).join('')}</div><div class="sm mut" style="margin-top:8px">דצמבר: 6,360 ₪ עד כה · תשלומים של דצמבר ייכנסו לינואר</div></div>
-  <div class="card"><div class="row" style="margin-bottom:6px"><b class="sp" style="font-weight:600">הוצאות לפי סוג</b><button class="sbtn" data-a="soon">+ הוצאה</button></div>
-    ${ex.map(([n, v]) => `<div class="li"><span>${n}</span><b>${fmt(v)}</b></div><div class="track"><i style="width:${Math.round(v / 36)}%"></i></div>`).join('')}
-    <div class="sm mut" style="margin-top:6px">לכל הוצאה נשמר צילום של הקבלה</div></div>
+  <div class="card"><h2>הוצאות לפי סוג</h2>
+    ${ex.map(([n, v]) => `<div class="li"><span>${n}</span><b>${fmt(v)}</b></div><div class="track"><i style="width:${Math.max(3, Math.round((v / max) * 100))}%"></i></div>`).join('')}</div>
   ${nav('pnl')}`;
+};
+
+V.expense = () => {
+  const f = ui.exp;
+  const cats = ['נסיעות ודלק', 'ציוד ואביזרים', 'השתלמויות', 'טלפון ואינטרנט', 'אחר'];
+  const docs = ['חשבונית מס', 'קבלה', 'חשבונית מס/קבלה'];
+  const ok = f.sum > 0 && f.supplier.trim();
+  return `${header('הוספת הוצאה')}
+  <label class="card" style="display:flex;flex-direction:column;align-items:center;gap:8px;border:2px dashed #B9C6F5;cursor:pointer;text-align:center">
+    ${f.img ? `<img src="${f.img}" alt="צילום ההוצאה" style="max-width:100%;max-height:220px;border-radius:12px">` : `<span class="tic" style="width:64px;height:64px;background:var(--accs);color:var(--acc)">${I.camera}</span><b style="font-weight:600">צילום החשבונית או הקבלה</b><span class="sm mut">או בחירה מהגלריה</span>`}
+    <input type="file" id="expImg" accept="image/*" capture="environment" style="display:none">
+  </label>
+  <div class="card">
+    <p class="lbl">סכום (כולל מע״מ)</p><input type="text" id="expSum" inputmode="decimal" placeholder="0 ₪" value="${f.sum || ''}">
+    <p class="lbl" style="margin-top:14px">ממי קנית?</p><input type="text" id="expSup" placeholder="שם העסק" value="${f.supplier.replace(/"/g, '&quot;')}">
+    <p class="lbl" style="margin-top:14px">סוג ההוצאה</p><div class="chips">${cats.map((c) => `<button class="chip ${f.cat === c ? 'on' : ''}" data-a="expCat" data-v="${c}">${c}</button>`).join('')}</div>
+    <p class="lbl" style="margin-top:14px">סוג המסמך</p><div class="chips">${docs.map((c) => `<button class="chip ${f.doc === c ? 'on' : ''}" data-a="expDoc" data-v="${c}">${c}</button>`).join('')}</div>
+    <div class="sm mut" style="margin-top:12px">כעוסקת פטורה לא מקזזים מע״מ, ולכן נרשם הסכום המלא. המסמך נשמר לדוח השנתי.</div>
+  </div>
+  <div class="cta"><div class="in"><button class="pbtn" data-a="saveExp" ${ok ? '' : 'disabled'}>שמירת הוצאה${f.sum ? ` · ${fmt(f.sum)}` : ''}</button></div></div>`;
 };
 
 V.annual = () => `${header('דוחות שנתיים 2026')}
@@ -396,7 +488,7 @@ V.annual = () => `${header('דוחות שנתיים 2026')}
   <div class="card"><h2 style="margin:0">דוח שנתי למס הכנסה</h2><div class="sm mut" style="margin:2px 0 10px">השוואה בין שני המסלולים</div>
     <table><thead><tr><th></th><th>מסלול רגיל</th><th>עסק זעיר</th></tr></thead><tbody>
     <tr><td>מחזור</td><td>98,400 ₪</td><td>98,400 ₪</td></tr>
-    <tr><td>ניכוי הוצאות</td><td>8,999 ₪<br><span class="sm mut">בפועל</span></td><td>29,520 ₪<br><span class="sm mut">30% קבוע</span></td></tr>
+    <tr><td>ניכוי הוצאות</td><td>8,999 ₪<br><span class="sm mut">בפועל</span></td><td>29,520 ₪<br><button data-a="info30" style="border:0;background:none;padding:2px 0;color:var(--acc);display:inline-flex;align-items:center;gap:4px;font-size:12px">30% קבוע ${I.info}</button></td></tr>
     <tr><td><b>הכנסה חייבת</b></td><td><b>89,401 ₪</b></td><td style="background:var(--oks);color:var(--ok)"><b>68,880 ₪</b></td></tr></tbody></table>
     <div class="s13" style="margin-top:10px;line-height:1.45">במסלול עסק זעיר ההכנסה החייבת נמוכה ב-<b>20,521 ₪</b>. כדאי לאשר עם רואה חשבון.</div></div>
   <div class="card" style="padding:6px 16px"><div class="f"><span>ניכוי מס במקור</span><b>77 ₪</b></div><div class="f"><span>אישורי 857 שהתקבלו</span><b style="color:var(--sub)">0 מתוך 5</b></div><div class="f"><span>קבלות שהופקו ב-2026</span><b>${58 + (S.nextReceipt - 1043)}</b></div></div>
@@ -406,6 +498,9 @@ V.settings = () => `${header('מחירון והגדרות')}
   <div class="card" style="padding:6px 16px">${PROVIDERS.map((p) => `<div style="font-weight:600;font-size:15px;padding:12px 0 4px">${p.name}</div>${p.types.map((t) => `<div class="f"><span style="color:var(--ink)">${t.name}<span class="sm mut" style="display:block">מ-${t.from}${t.prev ? ` · קודם ${t.prev} ₪` : ''}</span></span><b>${t.price} ₪</b></div>`).join('')}`).join('')}</div>
   <div class="sm mut" style="padding:0 4px">מחיר חדש חל מהתאריך שתבחרי. חודשים שכבר נסגרו לא משתנים.</div>
   <div class="card" style="padding:6px 16px"><div class="f"><span>SUMIT</span><b style="color:var(--ok)">מחובר (בדמו: מדומה)</b></div><div class="f"><span>תזכורת יומית</span><b>17:00 · א׳–ה׳</b></div><div class="f"><span>תזכורת סגירת חודש</span><b>היום האחרון בחודש</b></div></div>
+  <div class="card"><h2>הלוח השבועי הקבוע</h2><div class="sm mut" style="margin-bottom:6px">משמש להוספה מהירה ולבדיקת טעויות. שינוי כאן חל מהיום והלאה.</div>
+    ${[0, 1, 2, 3, 4, 5, 6].map((d) => { const xs = S.schedule.filter((x) => x.dow === d).sort((a, b) => a.time.localeCompare(b.time)); return xs.length ? `<div style="font-weight:600;font-size:14px;padding:10px 0 2px">יום ${DAYS[d]}</div>${xs.map((x) => `<div class="row" style="padding:5px 0"><span dir="ltr" class="s13 mut" style="width:44px">${x.time}</span><span class="sp s13">${slotLabel(x)}</span><button class="sbtn grey" style="min-height:34px;padding:0 10px" data-a="slotDel" data-v="${x.dow}|${x.time}" aria-label="הסרה מהלוח">✕</button></div>`).join('')}` : ''; }).join('')}
+    <div class="sm mut" style="margin-top:8px">כדי להוסיף: במסך הוספת אימון מסמנים "להוסיף ללוח הקבוע".</div></div>
   <div class="card"><h2>ההערות שלך על הדמו (${S.notes.length})</h2>
     ${S.notes.length ? S.notes.map((n) => `<div class="s13" style="padding:6px 0;border-bottom:1px solid var(--line)"><b style="font-weight:600">${n.screen}:</b> ${n.text.replace(/</g, '&lt;')}</div>`).join('') : '<div class="s13 mut">עוד אין הערות. הכפתור השחור בפינה פותח הערה על המסך שמולך.</div>'}
     <div class="row" style="margin-top:12px"><button class="sbtn" data-a="sendNotes" ${S.notes.length ? '' : 'disabled'}>שליחת כל ההערות בוואטסאפ</button><button class="sbtn grey" data-a="reset">איפוס הדמו</button></div></div>`;
@@ -422,6 +517,71 @@ function noteSheet() {
   setTimeout(() => document.getElementById('noteText')?.focus(), 50);
 }
 
+// ===== פעולות =====
+function sheet(html) { document.getElementById('sheet').innerHTML = `<div class="sheetback" data-a="closeSheet"><div class="sheet">${html}</div></div>`; }
+
+/** פתיחת מסך הוספה, ממולא מראש בשיעור הבא מהלוח הקבוע שעוד לא נרשם */
+function startAdd() {
+  ui.addDate = TODAY; ui.addSub = false; ui.subName = ''; ui.addToSched = false;
+  const busy = new Set(S.workouts.filter((w) => w.d === TODAY).map((w) => w.time));
+  const next = S.schedule.filter((x) => x.dow === dow(TODAY) && !busy.has(x.time)).sort((x, y) => x.time.localeCompare(y.time))[0];
+  if (next) { ui.addTime = next.time; ui.addType = next.type; ui.addProv = typeById(next.type).provider; }
+  go('add');
+}
+
+function commitWorkout(type) {
+  const w = { id: `n${Date.now()}`, d: ui.addDate, time: ui.addTime, type, sub: ui.addSub ? ui.subName.trim() : null };
+  S.workouts.push(w);
+  if (ui.addToSched && !slotFor(w.d, w.time)) S.schedule.push({ dow: dow(w.d), time: w.time, type });
+  save(); closeSheet();
+  const t = typeById(type);
+  toast(`האימון נשמר ✓ ${provById(t.provider).name} · ${w.time}`, true);
+  ui.addSub = false; ui.subName = ''; ui.addToSched = false;
+  back();
+}
+
+/** בדיקה מול הלוח הקבוע לפני שמירה: ספק אחר מהרגיל בשעה הזו, או ספק שלא מופיע בכלל באותו יום */
+function checkAndSave() {
+  const slot = slotFor(ui.addDate, ui.addTime);
+  const day = `יום ${dayName(ui.addDate)}`;
+  const cur = typeById(ui.addType);
+  const curLabel = `${provById(cur.provider).name} · ${cur.name}`;
+  if (slot && slot.type !== ui.addType) {
+    sheet(`<h2>התכוונת ל${provById(typeById(slot.type).provider).name}?</h2>
+      <div class="s13" style="line-height:1.6">בדרך כלל ב${day} ב-<b dir="ltr">${ui.addTime}</b> יש לך <b>${slotLabel(slot)}</b>, ובחרת <b>${curLabel}</b>.</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+        <button class="pbtn" data-a="fixSave" data-v="${slot.type}" style="box-shadow:none">כן, לשמור כ${slotLabel(slot)}</button>
+        <button class="gbtn" data-a="forceSave" style="background:var(--bg)">לא, זה באמת ${curLabel}</button></div>`);
+    return;
+  }
+  const dayHasSchedule = S.schedule.some((x) => x.dow === dow(ui.addDate));
+  const provToday = S.schedule.some((x) => x.dow === dow(ui.addDate) && typeById(x.type).provider === cur.provider);
+  if (!slot && dayHasSchedule && !provToday) {
+    sheet(`<h2>${provById(cur.provider).name} לא בלוח של ${day}</h2>
+      <div class="s13" style="line-height:1.6">ב${day} את בדרך כלל עובדת אצל ${[...new Set(S.schedule.filter((x) => x.dow === dow(ui.addDate)).map((x) => provById(typeById(x.type).provider).name))].join(', ')}. לשמור בכל זאת?</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+        <button class="pbtn" data-a="forceSave" style="box-shadow:none">כן, זה נכון</button>
+        <button class="gbtn" data-a="closeSheet" style="background:var(--bg)">לא, אחזור לתקן</button></div>`);
+    return;
+  }
+  commitWorkout(ui.addType);
+}
+
+function shrinkImage(file, cb) {
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 640 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', 0.7));
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-a]');
   if (!el) return;
@@ -430,46 +590,67 @@ document.addEventListener('click', (e) => {
   switch (a) {
     case 'back': back(); break;
     case 'tab': tab(v); break;
-    case 'go': go(v); break;
+    case 'go': if (v === 'add') startAdd(); else if (v === 'expense') { ui.exp = { sum: 0, supplier: '', cat: 'ציוד ואביזרים', doc: 'חשבונית מס', img: null }; go('expense'); } else go(v); break;
     case 'soon': toast('בגרסה המלאה'); break;
+    case 'plusMenu':
+      sheet(`<h2>מה להוסיף?</h2><div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <button class="opt" data-a="menuGo" data-v="add" style="min-height:72px"><span class="tic" style="background:var(--accs);color:var(--acc);width:48px;height:48px">${I.plus}</span><span class="sp"><b style="font-weight:600;font-size:16px">אימון חדש</b><span class="sm mut" style="display:block">מהלוח הקבוע בהקשה אחת</span></span></button>
+        <button class="opt" data-a="menuGo" data-v="expense" style="min-height:72px"><span class="tic" style="background:var(--oks);color:var(--ok);width:48px;height:48px">${I.camera}</span><span class="sp"><b style="font-weight:600;font-size:16px">צילום הוצאה</b><span class="sm mut" style="display:block">חשבונית מס או קבלה</span></span></button></div>`);
+      break;
+    case 'menuGo': closeSheet(); if (v === 'add') startAdd(); else { ui.exp = { sum: 0, supplier: '', cat: 'ציוד ואביזרים', doc: 'חשבונית מס', img: null }; go('expense'); } break;
     case 'addDate': ui.addDate = Number(v); render(); break;
     case 'addTime': ui.addTime = v; render(); break;
     case 'addProv': ui.addProv = v; ui.addType = provById(v).types[0].id; render(); break;
     case 'addType': ui.addType = v; render(); break;
     case 'addSub': ui.addSub = v === '1'; render(); break;
     case 'subPick': ui.subName = v; render(); break;
-    case 'saveW': {
-      const w = { id: `n${Date.now()}`, d: ui.addDate, time: ui.addTime, type: ui.addType, sub: ui.addSub ? ui.subName.trim() : null };
-      S.workouts.push(w); save();
-      const t = typeById(w.type);
-      toast(`האימון נשמר ✓ ${provById(t.provider).name} · ${w.time}`, true);
-      ui.addSub = false; ui.subName = '';
-      back(); break;
-    }
+    case 'slotPick': { const [t, type] = v.split('|'); ui.addTime = t; ui.addType = type; ui.addProv = typeById(type).provider; render(); break; }
+    case 'toggleSched': ui.addToSched = !ui.addToSched; render(); break;
+    case 'saveW': checkAndSave(); break;
+    case 'fixSave': commitWorkout(v); break;
+    case 'forceSave': commitWorkout(ui.addType); break;
     case 'filter': ui.filter = v; render(); break;
     case 'wDel': {
       const w = S.workouts.find((x) => x.id === v); const t = typeById(w.type);
-      document.getElementById('sheet').innerHTML = `<div class="sheetback" data-a="closeSheet"><div class="sheet"><h2>${provById(t.provider).name} · ${t.name}</h2><div class="s13 mut">${dayName(w.d)} ${w.d}.12 · ${w.time} · ${w.sub ? `מחליפה: ${w.sub}` : 'אני'}</div><div class="row" style="margin-top:14px"><button class="pbtn" style="background:var(--bad)" data-a="wDelOk" data-v="${w.id}">מחיקת האימון</button><button class="gbtn" data-a="closeSheet" style="background:var(--bg)">ביטול</button></div></div></div>`;
+      sheet(`<h2>${provById(t.provider).name} · ${t.name}</h2><div class="s13 mut">${dayName(w.d)} ${w.d}.12 · ${w.time} · ${w.sub ? `מחליפה: ${w.sub}` : 'אני'}</div><div class="row" style="margin-top:14px"><button class="pbtn" style="background:var(--bad)" data-a="wDelOk" data-v="${w.id}">מחיקת האימון</button><button class="gbtn" data-a="closeSheet" style="background:var(--bg)">ביטול</button></div>`);
       break;
     }
     case 'wDelOk': S.workouts = S.workouts.filter((x) => x.id !== v); save(); closeSheet(); toast('האימון נמחק'); render(); break;
+    case 'missAdd': {
+      const [key, type] = v.split('|'); const [d, time] = key.split('-');
+      S.workouts.push({ id: `n${Date.now()}`, d: Number(d), time, type, sub: null }); save();
+      toast(`נרשם ✓ ${d}.12 ${time}`, true); render(); break;
+    }
+    case 'missCancel': S.cancelled.push(v); save(); toast('סומן כבוטל'); render(); break;
+    case 'slotDel': { const [d, t] = v.split('|'); S.schedule = S.schedule.filter((x) => !(x.dow === Number(d) && x.time === t)); save(); render(); break; }
     case 'fold': ui.openProv = ui.openProv === v ? '' : v; render(); break;
     case 'lock': if (!S.closed) { S.closed = true; save(); toast('דצמבר נעול ✓ 5 דרישות תשלום מוכנות', true); } ui.reqIdx = 0; go('req'); break;
     case 'via': ui.reqVia = v; render(); break;
     case 'sendReq': {
       const x = billing()[Math.min(ui.reqIdx, 4)];
-      if (!S.sentReq.includes(x.p.id)) S.sentReq.push(x.p.id);
-      save();
-      if (ui.reqVia === 'wa') openWA(reqText(x)); else toast('בגרסה המלאה המייל יישלח דרך SUMIT');
-      if (ui.reqIdx < 4) ui.reqIdx++;
-      setTimeout(render, 400);
+      const done = () => { if (!S.sentReq.includes(x.p.id)) S.sentReq.push(x.p.id); save(); if (ui.reqIdx < 4) ui.reqIdx++; setTimeout(render, 300); };
+      if (ui.reqVia === 'wa') previewWA(`דרישת תשלום · ${x.p.name}`, reqText(x), done);
+      else { toast('בגרסה המלאה המייל יישלח דרך SUMIT'); done(); }
       break;
     }
     case 'skipReq': if (ui.reqIdx < 4) { ui.reqIdx++; render(); } else tab('pay'); break;
-    case 'remind': openWA(`היי, תזכורת קטנה לגבי דרישת התשלום לנובמבר (${fmt(S.nov.find((x) => x.id === v).amount)}). תודה! ${NAME}`); break;
-    case 'markPaid': { const x = S.nov.find((n) => n.id === v); x.status = 'paid'; x.got = x.amount; x.date = '31.12'; save(); toast('התשלום סומן ✓ אפשר להפיק קבלה', true); render(); break; }
-    case 'receipt': go('receipt', { id: v }); break;
-    case 'askCert': openWA('היי, קיבלתי את התשלום לנובמבר – תודה! אשמח לאישור ניכוי מס במקור (טופס 857) לשנת 2026. מרינה'); break;
+    case 'remind': previewWA('תזכורת לספק', `היי, תזכורת קטנה לגבי דרישת התשלום לנובמבר (${fmt(S.nov.find((x) => x.id === v).amount)}). הקבלה תישלח אליכם אוטומטית מיד עם קבלת התשלום. תודה! ${NAME}`); break;
+    case 'askCert': previewWA('בקשת אישור ניכוי במקור', `היי, קיבלתי את התשלום לנובמבר – תודה רבה!\nראיתי שנוכו 77 ₪ מס במקור. אשמח שתשלחו לי את אישור הניכוי (טופס 857) לשנת 2026, כדי שאוכל לצרף אותו לדוח השנתי.\n${NAME}`); break;
+    case 'waGo': { const t = document.getElementById('waText').value; const after = waAfter; closeSheet(); openWA(t); if (after) after(); break; }
+    case 'paidAuto': {
+      const x = S.nov.find((n) => n.id === v);
+      sheet(`<h2>התקבל תשלום מ${provById(x.id).name}</h2>
+        <div class="card" style="background:var(--bg);padding:6px 14px;margin:8px 0"><div class="f"><span>סכום שהתקבל</span><b>${fmt(x.amount)}</b></div><div class="f"><span>תאריך</span><b>31.12.2026</b></div><div class="f"><span>אמצעי תשלום</span><b>העברה בנקאית</b></div></div>
+        <div class="s13" style="line-height:1.5">הקבלה מופקת ב-SUMIT ונשלחת לספק מיד, בלי שלב נוסף. בדמו ההפקה מדומה.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px"><button class="pbtn" data-a="paidAutoGo" data-v="${x.id}" style="box-shadow:none">אישור והפקת קבלה</button><button class="gbtn" data-a="receipt" data-v="${x.id}" style="background:var(--bg)">סכום אחר / ניכוי במקור</button></div>`);
+      break;
+    }
+    case 'paidAutoGo': {
+      closeSheet(); toast('מפיק קבלה ב-SUMIT…');
+      setTimeout(() => { const x = S.nov.find((n) => n.id === v); x.status = 'receipt'; x.got = x.amount; x.date = '31.12'; x.no = S.nextReceipt++; save(); toast(`קבלה ${x.no} הופקה ונשלחה ✓`, true); render(); }, 1400);
+      break;
+    }
+    case 'receipt': closeSheet(); go('receipt', { id: v }); break;
     case 'issue': {
       ui.sending = true; render();
       setTimeout(() => {
@@ -479,6 +660,10 @@ document.addEventListener('click', (e) => {
       }, 1600);
       break;
     }
+    case 'info30': infoSheet('מה זה 30% קבוע?', 'במסלול <b>עסק זעיר</b> מס הכנסה מחשב כאילו ההוצאות שלך הן 30% מהמחזור, גם אם בפועל הוצאת פחות, ובלי להציג קבלות. אצלך ההוצאות בפועל הן כ-9% מהמחזור, ולכן המסלול הזה מקטין את ההכנסה שעליה משלמים מס. אם ההוצאות בפועל גבוהות מ-30%, המסלול הרגיל משתלם יותר.'); break;
+    case 'expCat': ui.exp.cat = v; render(); break;
+    case 'expDoc': ui.exp.doc = v; render(); break;
+    case 'saveExp': S.expenses.push({ ...ui.exp, date: '31.12' }); save(); toast(`ההוצאה נשמרה ✓ ${fmt(ui.exp.sum)}`, true); tab('pnl'); break;
     case 'copy': try { navigator.clipboard.writeText(v); toast('המספר הועתק ✓', true); } catch (err) { toast(v); } break;
     case 'testNotif':
       if (window.Android && Android.notify) { Android.notify(`היי ${NAME}, הכנסת את כל האימונים של היום?`, `רשומים היום ${S.workouts.filter((w) => w.d === TODAY).length} אימונים`, 5); toast('ההתראה תגיע בעוד 5 שניות', true); } else toast('התראה אמיתית עובדת רק באפליקציה המותקנת');
@@ -490,17 +675,27 @@ document.addEventListener('click', (e) => {
       if (!t) return;
       S.notes.push({ screen: TITLES[stack[stack.length - 1]], text: t }); save(); closeSheet(); toast(`ההערה נשמרה ✓ (${S.notes.length})`, true); render(); break;
     }
-    case 'sendNotes': openWA(`*הערות על דמו יומן אימונים*\n\n${S.notes.map((n, i) => `${i + 1}. *${n.screen}:* ${n.text}`).join('\n')}`); break;
+    case 'sendNotes': previewWA('שליחת ההערות', `*הערות על דמו יומן אימונים*\n\n${S.notes.map((n, i) => `${i + 1}. *${n.screen}:* ${n.text}`).join('\n')}`); break;
     case 'reset': { const notes = S.notes; S = fresh(); S.notes = notes; save(); toast('הדמו אופס (ההערות נשמרו)'); tab('home'); break; }
     default:
   }
 });
 document.addEventListener('input', (e) => {
-  if (e.target.id === 'subName') {
+  const id = e.target.id;
+  if (id === 'subName') {
     ui.subName = e.target.value;
     const btn = document.querySelector('[data-a=saveW]');
     if (btn) btn.disabled = !ui.subName.trim();
   }
+  if (id === 'expSum' || id === 'expSup') {
+    if (id === 'expSum') ui.exp.sum = Math.round(Number(e.target.value.replace(/[^\d.]/g, '')) || 0);
+    else ui.exp.supplier = e.target.value;
+    const btn = document.querySelector('[data-a=saveExp]');
+    if (btn) { btn.disabled = !(ui.exp.sum > 0 && ui.exp.supplier.trim()); btn.textContent = `שמירת הוצאה${ui.exp.sum ? ` · ${fmt(ui.exp.sum)}` : ''}`; }
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'expImg' && e.target.files[0]) shrinkImage(e.target.files[0], (url) => { ui.exp.img = url; render(); });
 });
 render();
 </script>
